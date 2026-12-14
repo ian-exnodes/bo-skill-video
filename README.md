@@ -8,13 +8,12 @@ Gồm 3 skill:
 - **checkpoint-drive-du-an-video**: thêm, sửa, xoá file nào trong thư mục Drive dự án đều ghi vào sổ Checkpoint.
 
 ## Cài (mỗi máy một lần)
-1. Cài **Node 22 trở lên** (bản LTS ở https://nodejs.org) và **git** (Mac: gõ `git` trong Terminal, máy sẽ hỏi cài; Windows: https://git-scm.com).
-2. Mở Terminal (Mac) hoặc PowerShell (Windows), dán:
+1. Cài **Node 22 trở lên**: tải bản LTS ở https://nodejs.org rồi cài như phần mềm bình thường.
+2. Mở **Terminal** (Mac) hoặc **PowerShell** (Windows), dán một dòng này rồi Enter:
    ```
-   git clone https://github.com/ian-exnodes/bo-skill-video.git ~/.bo-skill-video
-   node ~/.bo-skill-video/cap-nhat.mjs
+   node -e "fetch('https://raw.githubusercontent.com/ian-exnodes/bo-skill-video/main/cap-nhat.mjs').then(r=>r.text()).then(t=>import('data:text/javascript,'+encodeURIComponent(t)))"
    ```
-   Lệnh này chép 3 skill vào Claude và Codex, rồi cài **HyperFrames** và skill của HyperFrames. Có câu hỏi thì chọn mặc định.
+   Lệnh này tải bộ skill về `~/.bo-skill-video`, chép 3 skill vào Claude và Codex, rồi cài **HyperFrames** và skill của HyperFrames. Có câu hỏi thì chọn mặc định. Không cần tài khoản GitHub; máy có git thì nó dùng git, không có thì tải bản nén.
 3. Mở cuộc trò chuyện **mới** rồi gõ: `kiểm tra cài đặt quy trình video`.
 
 Đã cài bản zip cũ thì vẫn làm bước 2 một lần, bản mới sẽ ghi đè lên bản cũ.
@@ -33,7 +32,7 @@ Khung chat thường của Claude và ChatGPT không chạy lệnh được, nê
 - **Chạy tay:** `node ~/.bo-skill-video/cap-nhat.mjs`.
 
 ## Người quản lý: ra bản mới
-Sửa file trong `skills/`, rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
+Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
 Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Không sửa trực tiếp bản trong `~/.claude/skills` hay `~/.codex/skills`, vì mỗi lần cập nhật các bản đó bị ghi đè bằng bản trên GitHub.
 
 ## Cách dùng hằng ngày
