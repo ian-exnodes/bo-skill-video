@@ -27,7 +27,8 @@ Team phần lớn không rành kỹ thuật, nên sổ chỉ dùng chữ thườ
 4. Thấy thay đổi chưa ai ghi (file mới, ngày sửa mới) thì ghi bù: "Ai làm" là người sửa cuối trên Drive, cuối mô tả thêm "(ghi bù)".
 5. Trước mỗi lần dựng: đọc các dòng "Chưa" để biết file nào mới, chỉ tải những file đó; dựng xong đổi thành "Rồi".
 6. Không xoá file của người khác trên Drive. Cần bỏ file thì ghi đề xuất ở cột "Đổi gì, vì sao" và báo chủ dự án.
-7. Sổ cũ còn dạng 11 cột (Mã, Phiên bản...) thì đổi sang mẫu 7 cột ở mục "Dự án mới", giữ nội dung các dòng cũ.
+7. Tab "Ai đang giữ cảnh" (cột: Cảnh | Ai đang giữ | Từ lúc | Ghi chú): trước khi sửa một cảnh trong `Dựng/Canh-XX` thì ghi tên và giờ vào dòng của cảnh đó; cảnh đang có tên người khác thì không sửa. Sửa xong thì ghi Nhật ký rồi xoá tên để trả cảnh. Giữ cảnh không cần ghi vào Nhật ký.
+8. Sổ cũ còn dạng 11 cột (Mã, Phiên bản...) thì đổi sang mẫu 7 cột ở mục "Dự án mới", giữ nội dung các dòng cũ.
 
 ## Cách ghi theo từng app
 - Có công cụ ghi Google Sheets (ví dụ connector Google Sheets trong Claude): thêm dòng vào cuối bảng, rồi đọc lại để chắc đã ghi.
@@ -37,5 +38,7 @@ Team phần lớn không rành kỹ thuật, nên sổ chỉ dùng chữ thườ
 ## Dự án mới
 Tạo thư mục "Checkpoint" trong thư mục dự án và một Google Sheet trong đó:
 - Tab "Nhật ký": 7 cột như trên, dòng tiêu đề in đậm và cố định; cột "Làm gì" và "Đã đưa vào video?" có danh sách chọn; ô "Chưa" tô vàng, ô "Rồi" tô xanh.
-- Tab "Đọc trước": 5 đến 6 dòng giải thích cách ghi bằng lời thường (như các luật trên).
+- Tab "Ai đang giữ cảnh": 4 cột như luật 7, mỗi cảnh một dòng; tiêu đề in đậm và cố định; tô vàng dòng có người đang giữ.
+- Tab "Đọc trước": 5 đến 6 dòng giải thích cách ghi bằng lời thường (như các luật trên), có một dòng nhắc giữ cảnh trước khi sửa.
+- Thư mục "Dựng" trong thư mục dự án, mỗi cảnh một thư mục con `Canh-XX` chứa project HyperFrames của cảnh đó.
 Gửi link cho team qua kênh nội bộ, rồi dùng chung các luật trên.

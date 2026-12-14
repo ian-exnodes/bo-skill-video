@@ -28,10 +28,20 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 3. Nếu thiếu ý để làm video (thể loại, độ dài, khung hình, thoại, nhạc...) thì hỏi gộp một lần trước khi làm.
 4. Lên storyboard trước khi dựng: từng cảnh làm gì, chuyển động gì, SFX gì, chữ gì. Gửi người dùng duyệt rồi mới dựng.
 5. Video hoạt hình nhân vật chỉ làm 2D hoặc 2.5D (cắt lớp, parallax, đổi pose, chuyển động nhẹ khi đứng yên); không làm 3D.
-6. Mỗi dự án một thư mục HyperFrames riêng (`npx hyperframes init <tên>` nếu chưa có). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project.
+6. Mỗi cảnh một thư mục project HyperFrames riêng, đặt trong thư mục `Dựng/Canh-XX` của thư mục Drive dự án (cảnh mới thì tạo `Canh-XX` mới, `npx hyperframes init` trong đó). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project.
 7. Âm thanh: giọng nói rõ hơn nền; nền tự giảm khi có lời; cả bài khoảng −14 LUFS, đỉnh không quá −1 dB.
 8. Chất lượng quan trọng hơn tốc độ.
 9. Dựng xong: soát bằng `npx hyperframes check`, rồi mở bản xem thử và chia link theo skill `hyperframes-preview-lan`. Không render mp4 nếu chưa được yêu cầu xuất final.
 10. Nhận góp ý theo lô. Trả lời kèm 3 danh sách: đã sửa / chưa sửa (lý do) / cần người dùng quyết.
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
+
+## Làm tiếp trên bản dựng chung (thay cho gửi mp4)
+Team không chuyền nhau file mp4 (render lâu, sửa từng khung rất cực). Thứ được chia sẻ là chính thư mục project trong `Dựng/Canh-XX`, ai cũng mở xem thử và sửa tiếp được.
+1. Giữ cảnh trước khi sửa: ghi tên và giờ vào tab "Ai đang giữ cảnh" của sổ Checkpoint. Cảnh đang có tên người khác thì không sửa, báo người dùng hỏi người đó. Sửa xong: ghi Nhật ký rồi xoá tên để trả cảnh.
+2. Mở để sửa: cài Google Drive bản máy tính; thư mục dự án do người khác chia sẻ thì trên web Drive bấm chuột phải → "Sắp xếp" → "Thêm lối tắt vào Drive" để nó hiện trong ổ Drive trên máy. Mở Claude Code hoặc Codex ngay trong thư mục `Canh-XX` đó.
+3. Chỉ xem: tải cả thư mục cảnh về. Project có file `watch.html` chạy độc lập thì bấm đúp là xem được, không cần cài gì; không có thì nhờ Claude Code/Codex mở bản xem thử theo skill `hyperframes-preview-lan`.
+4. Nếu đã dựng ở một thư mục khác trên máy (không phải thư mục Drive), mỗi lần sửa xong phải đẩy lại cả project lên `Dựng/Canh-XX` và ghi Nhật ký; bản trên Drive chỉ là ảnh chụp lúc đẩy.
+5. Mỗi thư mục cảnh có file `CACH-MO.txt` hướng dẫn bằng lời thường cách xem và cách sửa cho người không rành kỹ thuật.
+6. Không chép các thư mục tạm lên Drive: `.hyperframes/`, `node_modules/`, `.thumbnails`, `.waveform-cache`, `review/`. Không xoá chúng trên máy người khác.
+7. Không render mp4 khi chưa xuất final.
