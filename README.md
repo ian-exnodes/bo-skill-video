@@ -1,0 +1,41 @@
+# Bộ skill làm video bằng HyperFrames
+
+Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần; sau đó mỗi khi bắt đầu việc video, trợ lý tự kiểm tra và kéo bản mới về, không cần gửi lại file zip.
+
+Gồm 3 skill:
+- **quy-trinh-video-hyperframes**: các bước từ kịch bản tới bản xem thử, kèm kiểm tra cài đặt.
+- **hyperframes-preview-lan**: luôn gửi bản xem thử kèm link cho người cùng mạng LAN; chỉ xuất mp4 khi nói "render" hoặc "xuất final".
+- **checkpoint-drive-du-an-video**: thêm, sửa, xoá file nào trong thư mục Drive dự án đều ghi vào sổ Checkpoint.
+
+## Cài (mỗi máy một lần)
+1. Cài **Node 22 trở lên** (bản LTS ở https://nodejs.org) và **git** (Mac: gõ `git` trong Terminal, máy sẽ hỏi cài; Windows: https://git-scm.com).
+2. Mở Terminal (Mac) hoặc PowerShell (Windows), dán:
+   ```
+   git clone https://github.com/ian-exnodes/bo-skill-video.git ~/.bo-skill-video
+   node ~/.bo-skill-video/cap-nhat.mjs
+   ```
+   Lệnh này chép 3 skill vào Claude và Codex, rồi cài **HyperFrames** và skill của HyperFrames. Có câu hỏi thì chọn mặc định.
+3. Mở cuộc trò chuyện **mới** rồi gõ: `kiểm tra cài đặt quy trình video`.
+
+Đã cài bản zip cũ thì vẫn làm bước 2 một lần, bản mới sẽ ghi đè lên bản cũ.
+
+## Mở đúng chỗ trong app
+| Bạn dùng | Mở ở đâu |
+|---|---|
+| Claude Desktop | Tab **Code**, chọn thư mục dự án video |
+| Claude Code trong terminal | Gõ `claude` trong thư mục dự án |
+| Codex (ChatGPT) | App **Codex** hoặc gõ `codex` trong terminal |
+
+Khung chat thường của Claude và ChatGPT không chạy lệnh được, nên không dựng video hay mở bản xem thử được.
+
+## Cập nhật
+- **Tự động:** đầu mỗi việc video, trợ lý chạy `node ~/.bo-skill-video/cap-nhat.mjs --quiet`. Có bản mới thì nó kéo về, đọc lại skill và báo bạn đã đổi gì.
+- **Chạy tay:** `node ~/.bo-skill-video/cap-nhat.mjs`.
+
+## Người quản lý: ra bản mới
+Sửa file trong `skills/`, rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
+Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Không sửa trực tiếp bản trong `~/.claude/skills` hay `~/.codex/skills`, vì mỗi lần cập nhật các bản đó bị ghi đè bằng bản trên GitHub.
+
+## Cách dùng hằng ngày
+- Ví dụ: "làm cảnh 02 theo kịch bản trong thư mục Drive <link>". Link thư mục Drive dự án do người quản lý gửi riêng. Trợ lý gửi storyboard để bạn duyệt, dựng xong thì gửi 2 link: `http://localhost:3002` (trên máy bạn) và `http://192.168.x.x:3002` (cho teammate cùng wifi; máy bạn phải đang bật).
+- Tự chia link mà không cần trợ lý: `node ~/.bo-skill-video/skills/hyperframes-preview-lan/scripts/lan-preview.mjs <thư mục project>`.
