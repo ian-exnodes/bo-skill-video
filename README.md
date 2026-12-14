@@ -24,8 +24,12 @@ Gồm 3 skill:
 | Claude Desktop | Tab **Code**, chọn thư mục dự án video |
 | Claude Code trong terminal | Gõ `claude` trong thư mục dự án |
 | Codex (ChatGPT) | App **Codex** hoặc gõ `codex` trong terminal |
+| ChatGPT web (không cài gì) | Chat có **Codex Cloud** và **Màn hình làm việc**, bật kết nối Google Drive. Xem `PROMPT-CHATGPT.md` |
 
-Khung chat thường của Claude và ChatGPT không chạy lệnh được, nên không dựng video hay mở bản xem thử được.
+Khung chat không có quyền chạy lệnh thì không dựng video hay mở bản xem thử được.
+
+## Luôn gọi skill trước
+Mỗi yêu cầu mới, gõ `$quy-trinh-video-hyperframes` (Codex) hoặc `/quy-trinh-video-hyperframes` (Claude) ở đầu câu. Mở trợ lý ngay trong thư mục `Canh-XX` thì file `AGENTS.md` / `CLAUDE.md` trong đó tự nhắc việc này. Câu trả lời nào không mở đầu bằng `Đã đọc skill: ...` thì nhắn: "Đọc lại skill trước rồi làm."
 
 ## Cập nhật
 - **Tự động:** đầu mỗi việc video, trợ lý chạy `node ~/.bo-skill-video/cap-nhat.mjs --quiet`. Có bản mới thì nó kéo về, đọc lại skill và báo bạn đã đổi gì.
@@ -34,6 +38,9 @@ Khung chat thường của Claude và ChatGPT không chạy lệnh được, nê
 ## Người quản lý: ra bản mới
 Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
 Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Không sửa trực tiếp bản trong `~/.claude/skills` hay `~/.codex/skills`, vì mỗi lần cập nhật các bản đó bị ghi đè bằng bản trên GitHub.
+
+## Thư mục cảnh mới
+Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` vào mỗi thư mục `Dựng/Canh-XX` (trợ lý tự làm khi tạo cảnh mới).
 
 ## Cách dùng hằng ngày
 - Ví dụ: "làm cảnh 02 theo kịch bản trong thư mục Drive <link>". Link thư mục Drive dự án do người quản lý gửi riêng. Trợ lý gửi storyboard để bạn duyệt, dựng xong thì gửi 2 link: `http://localhost:3002` (trên máy bạn) và `http://192.168.x.x:3002` (cho teammate cùng wifi; máy bạn phải đang bật).
