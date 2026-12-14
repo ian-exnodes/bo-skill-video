@@ -15,7 +15,8 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 0. Cập nhật bộ skill: chạy `node ~/.bo-skill-video/cap-nhat.mjs --quiet` (Windows: `node %USERPROFILE%\.bo-skill-video\cap-nhat.mjs --quiet`).
    - Không in gì: đang là bản mới nhất, làm tiếp.
    - In `CAP_NHAT: ...`: đã có bản mới. Đọc lại SKILL.md của cả 3 skill trong `~/.bo-skill-video/skills/` rồi mới làm tiếp, và báo người dùng một dòng các thay đổi (dòng `Thay đổi:`).
-   - In `CAP_NHAT_LOI: ...`: không cập nhật được (mất mạng...). Vẫn làm tiếp bằng bản đang có, nhắc người dùng một dòng.
+   - In `CAP_NHAT_BI_CHAN: ...`, hoặc lệnh báo lỗi quyền (Operation not permitted, Permission denied, read-only, sandbox): app đang chạy lệnh trong vùng cách ly nên không ghi được ra ngoài thư mục dự án. Không được lặng lẽ làm tiếp bằng bản cũ. Chạy lại đúng lệnh đó một lần với quyền ngoài vùng cách ly: Codex thì xin người dùng duyệt chạy ngoài sandbox; Claude Code thì xin quyền chạy lệnh ngoài sandbox. Người dùng không duyệt hoặc vẫn lỗi: dừng lại, nhờ họ dán `node ~/.bo-skill-video/cap-nhat.mjs` vào Terminal, chờ họ báo xong rồi đọc lại các SKILL.md và làm tiếp.
+   - In `CAP_NHAT_LOI: ...`: không cập nhật được. Nếu app đang chạy trong vùng cách ly (Codex thường chặn cả mạng), làm như dòng trên. Nếu thật sự mất mạng thì vẫn làm tiếp bằng bản đang có, nhắc người dùng một dòng.
    - Báo không có file: máy chưa cài theo cách mới; chỉ người dùng lệnh cài trong README của bộ skill.
 1. `node --version` phải từ v22 trở lên. Thiếu: tải bản LTS ở https://nodejs.org rồi mở lại app.
 2. `npx --yes hyperframes --version` phải in ra số phiên bản. Lỗi: kiểm tra mạng và Node 22.

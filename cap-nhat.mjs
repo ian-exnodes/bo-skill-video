@@ -42,6 +42,19 @@ function fail(msg) {
   console.error(msg); process.exit(1);
 }
 
+// App chạy lệnh trong vùng cách ly (Codex, sandbox của Claude Code) không cho ghi ra ngoài thư mục dự án.
+const BLOCKED = /EPERM|EACCES|EROFS|Operation not permitted|Permission denied|Read-only file system/i;
+function blocked(detail) {
+  const msg = `app đang chặn quyền ghi vào ${SRC} hoặc thư mục skill (${detail}). `
+    + `Chạy lại lệnh này ngoài vùng cách ly, hoặc dán vào Terminal: node ${path.join(SRC, 'cap-nhat.mjs')}`;
+  if (quiet) { console.log(`CAP_NHAT_BI_CHAN: ${msg}`); process.exit(0); }
+  console.error(msg); process.exit(1);
+}
+process.on('uncaughtException', (e) => {
+  if (BLOCKED.test(`${e.code} ${e.message}`)) blocked(e.code || e.message);
+  fail(e.message);
+});
+
 async function updateByGit(before) {
   if (!isGitCopy) {
     const r = run('git', ['clone', '--depth', '50', '-b', BRANCH, GIT_URL, SRC], { stdio: quiet ? 'pipe' : 'inherit' });
@@ -50,6 +63,7 @@ async function updateByGit(before) {
   }
   const r = run('git', ['-C', SRC, 'pull', '--ff-only', '-q', 'origin', BRANCH]);
   if (r.status !== 0) {
+    if (BLOCKED.test(r.stderr || '')) blocked('git pull');
     const lines = (r.stderr || '').trim().split('\n');
     fail(`Không cập nhật được: ${lines.find((l) => l.startsWith('fatal')) || lines[0]}`);
   }
