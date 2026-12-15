@@ -20,7 +20,7 @@ Bộ này gồm 3 skill dùng cùng nhau:
 | Chỗ chạy | Thư mục bộ skill | Mở bản xem thử | Lấy và đẩy file Drive |
 |---|---|---|---|
 | Claude Code / tab Code của Claude Desktop, Codex app hay terminal (trên máy) | `~/.bo-skill-video` | link LAN theo `hyperframes-preview-lan` | thư mục Google Drive bản máy tính |
-| ChatGPT web có Codex Cloud và "Màn hình làm việc" (máy cloud) | `./bo-skill-video` trong workspace của chat | Chrome trong Màn hình làm việc, mở `localhost` | kết nối Google Drive của chat |
+| ChatGPT web có Codex Cloud và "Màn hình làm việc" (máy cloud) | `./bo-skill-video` trong workspace của chat | Link HTTPS từ **HTTP Previews** của task nếu có ([hướng dẫn Cloud](../../PROMPT-CHATGPT.md#2-xem-bản-dựng-và-góp-ý)) | kết nối Google Drive của chat |
 
 Khung chat thường không có quyền chạy lệnh (không có Codex Cloud hay tab Code) thì không dựng được: báo người dùng chuyển sang một trong các chỗ trên.
 

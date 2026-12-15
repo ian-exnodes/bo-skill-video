@@ -23,8 +23,11 @@ Dùng tiếng Việt, lời thường. Làm việc trong Codex Cloud và Màn h�
 - Người dùng chỉ nhờ setup: báo đã truy cập được những gì, còn thiếu kết nối, quyền hay file nào. Setup và xem thử chỉ cần quyền đọc.
 
 ## 2. Xem bản dựng và góp ý
-- Dùng `watch.html` có sẵn để xem nhanh. Cần kiểm composition hay timeline thì chạy `npx hyperframes preview`. Mở bằng Chrome trong Màn hình làm việc; HTTP Preview báo 403 thì mở localhost thẳng trong Chrome đó.
-- Xác minh hình hiện thật, nút Play chạy, âm thanh đã tải. Giữ tab ở cảnh hoặc giây đang bàn.
+- Giữ preview HTML, không render MP4 chỉ để xem thử. Nếu cảnh có `watch.html`, chạy HTTP server trong đúng thư mục cảnh trên VM của task, giữ tiến trình chạy và ghi lại cổng thật (ví dụ `8766`). Chỉ phục vụ thư mục cảnh, không phục vụ cả workspace. Khi cần kiểm composition/timeline, dùng `npx hyperframes preview` và lấy cổng mà lệnh báo.
+- Kiểm tra `watch.html` và asset chính trả HTTP 200 từ trong VM. Sau đó mở **HTTP Previews** của chính task, thêm cổng server nếu chưa có, chọn **Apply to this chat**, rồi mở `/watch.html` qua link HTTPS riêng do task cấp. Nếu đang dùng HyperFrames Studio thì mở đường dẫn Studio tương ứng. Link đó chỉ dành cho người dùng của task, không dùng để chia sẻ cả team. [Hướng dẫn Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh).
+- Chỉ dùng `localhost` trực tiếp khi Chrome và server cùng môi trường mạng, và đã mở thành công từ chính Chrome đó. Nếu VM trả 200 nhưng Chrome báo `ERR_CONNECTION_REFUSED`, kiểm tra server còn chạy và cổng đã được nối; đừng mặc định sai số cổng hoặc đổi cổng thử liên tục. File 200 trong VM không chứng minh trình duyệt xem được.
+- Nếu thiếu **HTTP Previews** hoặc link HTTPS bị 403, kiểm tra quyền và cài đặt của task; không dùng đường vòng để vượt kiểm soát truy cập, không bật tunnel công khai. Nếu không có kênh preview được hỗ trợ, báo rõ chỗ kẹt; vẫn giữ HTML và toàn bộ asset để mở trong cùng môi trường hoặc qua web preview nội bộ đã được phép. Không tự xuất MP4.
+- Trước khi báo xem được: xác minh hình hiện thật, bấm Phát tua được và kiểm tra audio trên chính link dùng để xem. Giữ tab ở cảnh hoặc giây đang bàn.
 - Góp ý ghi theo `cảnh | giây | thấy gì | muốn đổi gì`, nói rõ giây tính từ đầu cảnh hay đầu bản ghép. Người dùng chỉ nhờ review thì ghi góp ý vào tab "Góp ý" (Trạng thái "Mới") và tóm lại trong chat. Người dùng bảo áp dụng thì làm mục 3.
 
 ## 3. Nhận cảnh, sửa hoặc dựng cảnh mới

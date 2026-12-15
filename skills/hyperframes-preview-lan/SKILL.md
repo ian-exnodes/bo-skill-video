@@ -10,7 +10,7 @@ description: Use when showing a HyperFrames video for review, sharing a preview 
 - Skill này cần app có quyền chạy lệnh: Claude Code (tab Code trong Claude Desktop, hoặc terminal), Codex (app hoặc terminal), hoặc ChatGPT web có Codex Cloud và "Màn hình làm việc". Khung chat thường không có quyền chạy lệnh thì không mở được bản xem thử.
 
 ## Trên máy cloud (ChatGPT web, Codex Cloud)
-- Link LAN không dùng được: máy cloud không cùng mạng với ai. Mở bản xem thử bằng Chrome trong Màn hình làm việc của chat (`watch.html` có sẵn, hoặc `npx hyperframes preview` rồi mở `localhost`). HTTP Preview báo 403 thì mở localhost thẳng trong Chrome đó.
+- Trên Codex Cloud, không gửi link LAN. Mở HTML qua **HTTP Previews** của đúng task và cổng server, theo mục **Xem bản dựng và góp ý** của [PROMPT-CHATGPT.md](../../PROMPT-CHATGPT.md). Chỉ dùng `localhost` khi Chrome và server cùng môi trường và đã xác minh mở được; nếu 403 hoặc không thấy HTTP Previews, báo chỗ kẹt, không tự chuyển sang MP4.
 - Người khác muốn xem thì đẩy bản đã sửa lên `Dựng/Canh-XX` trên Drive (theo `quy-trinh-video-hyperframes`), họ tải về và mở `watch.html`.
 - Script `lan-preview.mjs` nằm ở `./bo-skill-video/skills/hyperframes-preview-lan/scripts/` thay cho `~/.bo-skill-video/...`.
 - Các luật bên dưới vẫn áp dụng, trừ phần link LAN.
