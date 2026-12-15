@@ -24,16 +24,17 @@ Bộ này gồm 3 skill dùng cùng nhau:
 
 Khung chat thường không có quyền chạy lệnh (không có Codex Cloud hay tab Code) thì không dựng được: báo người dùng chuyển sang một trong các chỗ trên.
 
-## Kiểm tra cài đặt (bắt buộc, làm đầu tiên)
-Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ người dùng đúng lệnh cài bên dưới, chờ họ cài xong rồi mới làm tiếp. Không tự cài thay họ (trừ bước lấy bộ skill trên máy cloud).
-0. Cập nhật bộ skill.
-   - **Trên máy:** chạy `node ~/.bo-skill-video/cap-nhat.mjs --quiet` (Windows: `node %USERPROFILE%\.bo-skill-video\cap-nhat.mjs --quiet`).
-     - Không in gì: đang là bản mới nhất, làm tiếp.
-     - In `CAP_NHAT: ...`: đã có bản mới. Đọc lại SKILL.md của cả 3 skill trong `~/.bo-skill-video/skills/` rồi mới làm tiếp, và báo người dùng một dòng các thay đổi (dòng `Thay đổi:`).
-     - In `CAP_NHAT_BI_CHAN: ...`, hoặc lệnh báo lỗi quyền (Operation not permitted, Permission denied, read-only, sandbox): app đang chạy lệnh trong vùng cách ly nên không ghi được ra ngoài thư mục dự án. Không được lặng lẽ làm tiếp bằng bản cũ. Chạy lại đúng lệnh đó một lần với quyền ngoài vùng cách ly: Codex thì xin người dùng duyệt chạy ngoài sandbox; Claude Code thì xin quyền chạy lệnh ngoài sandbox. Người dùng không duyệt hoặc vẫn lỗi: dừng lại, nhờ họ dán `node ~/.bo-skill-video/cap-nhat.mjs` vào Terminal, chờ họ báo xong rồi đọc lại các SKILL.md và làm tiếp.
-     - In `CAP_NHAT_LOI: ...`: không cập nhật được. Nếu app đang chạy trong vùng cách ly (Codex thường chặn cả mạng), làm như dòng trên. Nếu thật sự mất mạng thì vẫn làm tiếp bằng bản đang có, nhắc người dùng một dòng.
-     - Báo không có file: máy chưa cài theo cách mới; chỉ người dùng lệnh cài trong README của bộ skill.
-   - **Trên máy cloud (ChatGPT web, Codex Cloud):** máy bắt đầu trống mỗi chat mới và thư mục home thường chỉ đọc, nên không chạy lệnh cài. Lấy bộ skill vào workspace: `git clone --depth 1 https://github.com/ian-exnodes/bo-skill-video bo-skill-video` (đã có thì `git -C bo-skill-video pull --ff-only`). Đọc 3 SKILL.md trong `bo-skill-video/skills/` và `bo-skill-video/PROMPT-CHATGPT.md`. Chỗ nào skill ghi `~/.bo-skill-video` thì dùng `./bo-skill-video`.
+## Xem tiến độ hoặc đọc góp ý: chỉ đọc, không cập nhật
+
+Nếu người dùng chỉ hỏi tiến độ, người giữ cảnh hoặc góp ý đang chờ: mở sổ Checkpoint theo skill `checkpoint-drive-du-an-video` và trả lời từ sổ. Không chạy updater, `git pull`, Node, HyperFrames hay preview; không yêu cầu quyền ghi hoặc sửa sổ. Nếu không mở được sổ, báo đúng lỗi truy cập sổ, không yêu cầu cập nhật skill để thử khắc phục.
+
+## Kiểm tra cài đặt khi mở preview, dựng hoặc sửa
+
+- **Desktop:** đọc và dùng bộ skill đang cài. Không chạy updater hay `git pull` trong các yêu cầu làm việc thường ngày, và không xin quyền ngoài sandbox chỉ để cập nhật skill. Báo bản đã đọc theo Luật số 1, không khẳng định mới nhất nếu chưa đối chiếu.
+- **Cài hoặc cập nhật Desktop** là việc riêng: chỉ hướng dẫn khi người dùng yêu cầu, skill thật sự thiếu, hoặc bản đang có thiếu chức năng cần cho việc được giao. Không chặn việc khác vẫn làm được. Mac: `node "$HOME/.bo-skill-video/cap-nhat.mjs"`. Windows PowerShell: `node "$env:USERPROFILE\.bo-skill-video\cap-nhat.mjs"`. Chưa có file thì dùng mục Cài trong README. Không tự cấp thêm quyền để chạy updater.
+- **Codex Cloud:** với việc mở preview, dựng hoặc sửa, tiếp tục setup theo `PROMPT-CHATGPT.md`: lấy bộ skill vào workspace nếu chưa có, đọc 3 `SKILL.md` ở `bo-skill-video/skills/`, dùng `./bo-skill-video` thay cho `~/.bo-skill-video`. Không chạy bộ cài Desktop. Với việc chỉ đọc Checkpoint, không cần tải HyperFrames hay kiểm tra runtime.
+
+Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTML có sẵn, làm theo skill preview và dùng server phù hợp; không cài HyperFrames chỉ để đọc sổ. Khi cần dùng HyperFrames CLI, kiểm tra:
 1. `node --version` phải từ v22 trở lên. Thiếu: tải bản LTS ở https://nodejs.org rồi mở lại app.
 2. `npx --yes hyperframes --version` phải in ra số phiên bản. Lỗi: kiểm tra mạng và Node 22.
 3. Skill chính của HyperFrames (`hyperframes`, `hyperframes-cli`, `media-use`...) đã có trong app đang dùng. Thiếu: người dùng chạy `npx hyperframes skills` trong terminal, rồi mở cuộc trò chuyện mới. Trên máy cloud thì tự chạy `npx --yes hyperframes skills` trong workspace rồi đọc skill `hyperframes` vừa tải.

@@ -1,6 +1,6 @@
 # Bộ skill làm video bằng HyperFrames
 
-Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần; sau đó mỗi khi bắt đầu việc video, trợ lý tự kiểm tra và kéo bản mới về, không cần gửi lại file zip.
+Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần rồi dùng bản đã cài. Cập nhật riêng khi cần, không phải trước mỗi việc video.
 
 Gồm 3 skill:
 - **quy-trinh-video-hyperframes**: các bước từ kịch bản tới bản xem thử, kèm kiểm tra cài đặt.
@@ -32,8 +32,8 @@ Khung chat không có quyền chạy lệnh thì không dựng video hay mở b�
 Mỗi yêu cầu mới, gõ `$quy-trinh-video-hyperframes` (Codex) hoặc `/quy-trinh-video-hyperframes` (Claude) ở đầu câu. Mở trợ lý ngay trong thư mục `Canh-XX` thì file `AGENTS.md` / `CLAUDE.md` trong đó tự nhắc việc này. Câu trả lời nào không mở đầu bằng `Đã đọc skill: ...` thì nhắn: "Đọc lại skill trước rồi làm."
 
 ## Cập nhật
-- **Tự động:** đầu mỗi việc video, trợ lý chạy `node ~/.bo-skill-video/cap-nhat.mjs --quiet`. Có bản mới thì nó kéo về, đọc lại skill và báo bạn đã đổi gì.
-- **Chạy tay:** `node ~/.bo-skill-video/cap-nhat.mjs`.
+- Không chạy updater trong các yêu cầu làm việc thường ngày. Đọc tiến độ và góp ý chỉ cần truy cập sổ Checkpoint.
+- Khi muốn cập nhật: Mac dùng `node "$HOME/.bo-skill-video/cap-nhat.mjs"`; Windows PowerShell dùng `node "$env:USERPROFILE\.bo-skill-video\cap-nhat.mjs"`.
 
 ## Người quản lý: ra bản mới
 Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
