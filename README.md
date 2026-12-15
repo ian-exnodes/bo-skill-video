@@ -37,7 +37,7 @@ Mỗi yêu cầu mới, gõ `$quy-trinh-video-hyperframes` (Codex) hoặc `/quy-
 
 ## Người quản lý: ra bản mới
 Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
-Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Không sửa trực tiếp bản trong `~/.claude/skills` hay `~/.codex/skills`, vì mỗi lần cập nhật các bản đó bị ghi đè bằng bản trên GitHub.
+Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Codex dùng `~/.agents/skills`, Claude dùng `~/.claude/skills`. Bộ cập nhật chuyển bản Codex cũ trong `~/.codex/skills` ra thư mục sao lưu nếu đối chiếu thấy đúng bản do team cài. Nếu báo `GIU_BAN_RIENG`, bản khác nội dung hoặc chưa xác minh được sẽ được giữ nguyên; kiểm tra đường dẫn trước khi dọn tay.
 
 ## Thư mục cảnh mới
 Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` vào mỗi thư mục `Dựng/Canh-XX` hoặc `Dựng/Ngan-XX` (trợ lý tự làm khi tạo cảnh mới).

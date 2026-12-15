@@ -5,6 +5,7 @@
 //   node cap-nhat.mjs --quiet    chỉ in khi có bản mới (trợ lý AI chạy đầu mỗi việc video)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -13,7 +14,9 @@ const BRANCH = 'main';
 const GIT_URL = process.env.BO_SKILL_GIT_URL || `https://github.com/${REPO}.git`;
 const HOME = os.homedir();
 const SRC = path.join(HOME, '.bo-skill-video');
-const TARGETS = ['.claude/skills', '.codex/skills', '.agents/skills'].map((p) => path.join(HOME, p));
+const CODEX = path.join(HOME, '.agents', 'skills');
+const OLD_CODEX = path.join(HOME, '.codex', 'skills');
+const TARGETS = [path.join(HOME, '.claude', 'skills'), CODEX];
 const quiet = process.argv.includes('--quiet');
 const win = process.platform === 'win32';
 const log = (...a) => { if (!quiet) console.log(...a); };
@@ -98,6 +101,39 @@ async function updateByTarball(before) {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
+function skillFolders(root) {
+  if (!fs.existsSync(root)) return [];
+  return fs.readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, entry.name, 'SKILL.md')))
+    .map((entry) => entry.name);
+}
+
+// So cả thư mục, không chỉ SKILL.md: giữ nguyên script, file thêm và symlink chỉnh riêng.
+function signature(root) {
+  const hash = createHash('sha256');
+  function walk(file, rel) {
+    const st = fs.lstatSync(file);
+    if (st.isDirectory()) {
+      hash.update(JSON.stringify(['dir', rel]));
+      for (const name of fs.readdirSync(file).sort()) walk(path.join(file, name), path.join(rel, name));
+    } else if (st.isFile()) {
+      hash.update(JSON.stringify(['file', rel, st.mode & 0o111, st.size]));
+      hash.update(fs.readFileSync(file));
+    } else {
+      throw new Error('Không phải file hay thư mục thường');
+    }
+  }
+  try { walk(root, ''); return hash.digest('hex'); } catch { return null; }
+}
+
+function present(file) {
+  try { fs.lstatSync(file); return true; }
+  catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+}
+
+const source = path.join(SRC, 'skills');
+const oldSigs = new Map(skillFolders(source).map((s) => [s, signature(path.join(source, s))]));
+
 const before = currentVersion();
 log(firstInstall ? `Đang cài bộ skill video vào ${SRC} ...` : 'Đang kiểm tra bản mới ...');
 if (hasGit && (isGitCopy || !fs.existsSync(SRC))) await updateByGit(before);
@@ -105,15 +141,39 @@ else await updateByTarball(before);
 const after = currentVersion();
 const changed = after && after !== before;
 
-// Chép skill vào chỗ Claude và Codex đọc (luôn chép lại, để sửa cả bản bị xoá hay sửa tay).
-const skills = fs.readdirSync(path.join(SRC, 'skills')).filter((s) => fs.existsSync(path.join(SRC, 'skills', s, 'SKILL.md')));
-for (const base of TARGETS) {
-  fs.mkdirSync(base, { recursive: true });
-  for (const s of skills) {
-    fs.rmSync(path.join(base, s), { recursive: true, force: true });
-    fs.cpSync(path.join(SRC, 'skills', s), path.join(base, s), { recursive: true });
+// Codex chỉ cài vào ~/.agents/skills. Chuyển bản trùng đã xác minh ra ngoài đường dẫn quét.
+const skills = skillFolders(source);
+let backup;
+for (const s of skills) {
+  const src = path.join(source, s);
+  const newSig = signature(src);
+  const known = [oldSigs.get(s), newSig].filter(Boolean);
+  const codexTarget = path.join(CODEX, s);
+  if (!newSig) fail(`Không xác minh được thư mục skill nguồn: ${src}`);
+  for (const base of TARGETS) {
+    fs.mkdirSync(base, { recursive: true });
+    const target = path.join(base, s);
+    if (present(target)) {
+      const installed = signature(target);
+      if (installed === newSig) continue;
+      if (!known.includes(installed)) {
+        console.log(`GIU_BAN_RIENG: Không ghi đè ${target} vì không khớp bản của team.`);
+        continue;
+      }
+      fs.rmSync(target, { recursive: true, force: true });
+    }
+    fs.cpSync(src, target, { recursive: true });
   }
+  const legacy = path.join(OLD_CODEX, s);
+  if (!present(legacy)) continue;
+  if (!known.includes(signature(legacy)) || signature(codexTarget) !== newSig) {
+    console.log(`GIU_BAN_RIENG: Không di chuyển ${legacy}; chưa xác minh đây là bản trùng hoặc bản thay thế chưa sẵn sàng.`);
+    continue;
+  }
+  backup ??= fs.mkdtempSync(path.join(HOME, '.bo-skill-video-backup-'));
+  fs.renameSync(legacy, path.join(backup, s));
 }
+if (backup) console.log(`Đã chuyển bản Codex trùng vào ${backup}. Mở lại Codex nếu menu còn hiện hai mục.`);
 
 const short = after.slice(0, 7);
 if (firstInstall) {
