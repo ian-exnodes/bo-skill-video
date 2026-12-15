@@ -24,14 +24,14 @@ Sổ dùng chung cho cả team nên 7 cột đầu chỉ dùng chữ thường n
    - Làm gì: một trong Thêm mới / Sửa / Xoá / Đổi tên / Chuyển chỗ (ô có sẵn danh sách chọn).
    - File: công thức `=HYPERLINK("<link file>","<thư mục> / <tên file>")` để người xem bấm mở luôn. File đã xoá thì chỉ ghi chữ, không link.
    - Đổi gì, vì sao: một hai câu bằng lời thường. Đổi tên hay chuyển chỗ thì ghi cả cũ → mới.
-   - Cảnh liên quan: "Cảnh 1, 8", "Cả video" hoặc "Không".
+   - Cảnh liên quan: "Cảnh 1, 8", "Ngắn 1" (clip ngắn 9:16), "Cả video" hoặc "Không".
    - Đã đưa vào video?: "Chưa" khi thêm; người dựng đổi thành "Rồi" sau khi dựng bằng file đó; "Không cần" nếu không liên quan tới dựng.
    - Bản skill: mã 7 ký tự của bộ skill đang dùng (dòng "Đã đọc skill"), để biết cảnh được dựng theo luật bản nào. Người tự ghi tay thì để trống.
 4. Thấy thay đổi chưa ai ghi (file mới, ngày sửa mới) thì ghi bù: "Ai làm" là người sửa cuối trên Drive, cuối mô tả thêm "(ghi bù)".
 5. Trước mỗi lần dựng: đọc các dòng "Chưa" để biết file nào mới, chỉ tải những file đó; dựng xong đổi thành "Rồi".
 6. Không xoá file của người khác trên Drive. Cần bỏ file thì ghi đề xuất ở cột "Đổi gì, vì sao" và báo chủ dự án.
-7. Tab "Ai đang giữ cảnh" (cột: Cảnh | Ai đang giữ | Từ lúc | Ghi chú): trước khi sửa một cảnh trong `Dựng/Canh-XX` thì ghi tên và giờ vào dòng của cảnh đó, rồi đọc lại để chắc đã ghi; cảnh đang có tên người khác thì không sửa. Tên đã giữ quá 4 giờ mà Nhật ký không có dòng mới của cảnh đó thì báo người dùng là có thể đã bị quên, để họ hỏi người giữ; không tự xoá tên người khác. Sửa xong thì ghi Nhật ký rồi xoá tên để trả cảnh. Giữ cảnh không cần ghi vào Nhật ký.
-8. Tab "Góp ý" (cột: Ngày giờ | Ai góp ý | Cảnh | Giây | Thấy gì | Muốn đổi gì | Trạng thái | Người sửa trả lời). Người xem ghi góp ý vào đây thay vì nhắn rải rác; "Giây" tính từ đầu cảnh (bản ghép thì ghi rõ "giây 12 bản ghép"). Trước khi sửa một cảnh: đọc các dòng của cảnh đó có Trạng thái "Mới", sửa theo lô, rồi đổi Trạng thái thành Đã sửa / Chưa sửa / Cần quyết và ghi một câu vào "Người sửa trả lời". Góp ý nhận trong chat mà người dùng muốn lưu thì thêm dòng vào tab này.
+7. Tab "Ai đang giữ cảnh" (cột: Cảnh | Ai đang giữ | Từ lúc | Ghi chú): trước khi sửa một cảnh trong `Dựng/Canh-XX` thì ghi tên và giờ vào dòng của cảnh đó, rồi đọc lại để chắc đã ghi; cảnh đang có tên người khác thì không sửa. Tên đã giữ quá 4 giờ mà Nhật ký không có dòng mới của cảnh đó thì báo người dùng là có thể đã bị quên, để họ hỏi người giữ; không tự xoá tên người khác. Sửa xong thì ghi Nhật ký rồi xoá tên để trả cảnh. Giữ cảnh không cần ghi vào Nhật ký. Clip ngắn trong `Dựng/Ngan-XX` cũng giữ như một cảnh: tạo clip mới thì thêm dòng "Ngắn 1", "Ngắn 2"... vào cuối tab.
+8. Tab "Góp ý" (cột: Ngày giờ | Ai góp ý | Cảnh | Giây | Thấy gì | Muốn đổi gì | Trạng thái | Người sửa trả lời). Người xem ghi góp ý vào đây thay vì nhắn rải rác; "Cảnh" của clip ngắn ghi "Ngắn 1"; "Giây" tính từ đầu cảnh hoặc đầu clip ngắn (bản ghép thì ghi rõ "giây 12 bản ghép"). Trước khi sửa một cảnh: đọc các dòng của cảnh đó có Trạng thái "Mới", sửa theo lô, rồi đổi Trạng thái thành Đã sửa / Chưa sửa / Cần quyết và ghi một câu vào "Người sửa trả lời". Góp ý nhận trong chat mà người dùng muốn lưu thì thêm dòng vào tab này.
 9. Sổ cũ còn dạng 11 cột (Mã, Phiên bản...) hoặc 7 cột thì đổi sang mẫu 8 cột ở mục "Dự án mới", giữ nội dung các dòng cũ.
 
 ## Cách ghi theo từng app
@@ -46,5 +46,5 @@ Tạo thư mục "Checkpoint" trong thư mục dự án và một Google Sheet t
 - Tab "Ai đang giữ cảnh": 4 cột như luật 7, mỗi cảnh một dòng; tiêu đề in đậm và cố định; tô vàng dòng có người đang giữ.
 - Tab "Góp ý": 8 cột như luật 8; "Trạng thái" có danh sách chọn Mới / Đang sửa / Đã sửa / Chưa sửa / Cần quyết; ô "Mới" tô vàng, "Đã sửa" tô xanh.
 - Tab "Đọc trước": 5 đến 7 dòng giải thích cách ghi bằng lời thường (như các luật trên), có một dòng nhắc giữ cảnh trước khi sửa và một dòng chỉ chỗ ghi góp ý.
-- Thư mục "Dựng" trong thư mục dự án, mỗi cảnh một thư mục con `Canh-XX` chứa project HyperFrames của cảnh đó.
+- Thư mục "Dựng" trong thư mục dự án, mỗi cảnh một thư mục con `Canh-XX` chứa project HyperFrames của cảnh đó; clip ngắn 9:16 nằm trong `Ngan-XX`, tạo khi bắt đầu làm clip ngắn.
 Gửi link cho team qua kênh nội bộ, rồi dùng chung các luật trên.

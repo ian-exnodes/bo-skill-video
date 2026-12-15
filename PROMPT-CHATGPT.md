@@ -17,7 +17,7 @@ Dùng tiếng Việt, lời thường. Làm việc trong Codex Cloud và Màn h�
 - Kiểm tra `node --version` (từ 22 trở lên) và `npx --yes hyperframes --version`, rồi `npx --yes hyperframes skills` và đọc skill `hyperframes`. Lỗi thì báo người dùng rồi dừng.
 
 ## 1. Setup và tìm đúng bản
-- Tìm thư mục Drive dự án người dùng nêu. Bản dựng nằm trong `Dựng/Canh-XX`. Tra các thư mục kịch bản, nhân vật, đạo cụ, nền khi việc cần đến.
+- Tìm thư mục Drive dự án người dùng nêu. Bản dựng nằm trong `Dựng/Canh-XX` (clip full 16:9) và `Dựng/Ngan-XX` (clip ngắn 9:16). Tra các thư mục kịch bản, nhân vật, đạo cụ, nền khi việc cần đến.
 - Mở sổ Checkpoint trong thư mục con `Checkpoint`. Đọc tab "Đọc trước", tab "Ai đang giữ cảnh", các dòng mới nhất của "Nhật ký" và các góp ý "Mới" trong tab "Góp ý" liên quan đến việc được giao. Đọc `AGENTS.md` và `CACH-MO.txt` trong thư mục cảnh nếu có.
 - Tải thư mục cảnh vào workspace, giữ nguyên cây thư mục, tên file và đường dẫn tương đối. Đã có bản làm việc trên cloud thì kiểm tra thay đổi cục bộ trước khi lấy bản mới.
 - Người dùng chỉ nhờ setup: báo đã truy cập được những gì, còn thiếu kết nối, quyền hay file nào. Setup và xem thử chỉ cần quyền đọc.
@@ -31,7 +31,7 @@ Dùng tiếng Việt, lời thường. Làm việc trong Codex Cloud và Màn h�
 - Trước khi sửa hay dựng: giữ cảnh theo skill checkpoint (ghi tên, giờ Việt Nam, đọc lại). Người khác đang giữ thì báo tên họ, chỉ làm việc đọc.
 - Làm trên bản trong workspace. Bám đúng góp ý được giao, kiểm cả đoạn trước và sau điểm sửa. Có cả composition và `watch.html` thì cập nhật cả hai.
 - Thêm, đổi tên, chuyển hay bỏ file nào thì kiểm composition, script, âm thanh, đường dẫn nào đang dùng file đó. Không tự xoá file trên Drive: hỏi người dùng, chỉ rõ đúng file.
-- Dựng cảnh mới: đọc kịch bản của cảnh, xem đoạn kết cảnh trước, lên storyboard và gửi người dùng duyệt trước khi dựng. Chỉ 2D/2.5D. Thư mục cảnh mới có `AGENTS.md` và `CLAUDE.md` chép từ `bo-skill-video/mau-thu-muc-canh/`.
+- Dựng cảnh mới: đọc kịch bản của cảnh, xem đoạn kết cảnh trước, lên storyboard và gửi người dùng duyệt trước khi dựng. Chỉ 2D/2.5D. Làm clip ngắn thì theo mục "Khung hình" của skill `quy-trinh-video-hyperframes`: chọn đoạn, gửi duyệt, sắp lại bố cục dọc trong `Dựng/Ngan-XX`. Thư mục cảnh mới có `AGENTS.md` và `CLAUDE.md` chép từ `bo-skill-video/mau-thu-muc-canh/`.
 
 ## 4. Kiểm tra, đẩy lên Drive và trả cảnh
 - Trước khi đẩy: `npx hyperframes check`, mở lại bản dựng từ đầu, kiểm các đoạn vừa đổi. Báo ngắn đã đổi gì, file nào sẽ cập nhật. Người dùng giao rõ "đẩy lên" thì đẩy khi kiểm đạt; chỉ giao sửa hay dựng thử thì mở preview cho họ xem trước.
