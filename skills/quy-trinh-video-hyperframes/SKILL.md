@@ -43,9 +43,9 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 1. Đọc skill `hyperframes` (của HyperFrames) trước khi viết hay sửa composition.
 2. Asset và kịch bản lấy từ thư mục Drive dự án. Trước khi dựng, đọc sổ Checkpoint để biết file nào mới và góp ý nào đang chờ (skill `checkpoint-drive-du-an-video`). Dùng đúng asset người dùng đưa, không thay bằng nhân vật hay nền có sẵn.
 3. Nếu thiếu ý để làm video (thể loại, độ dài, thoại, nhạc...) thì hỏi gộp một lần trước khi làm. Khung hình theo mục "Khung hình" bên dưới, không cần hỏi lại.
-4. Lên storyboard trước khi dựng: từng cảnh làm gì, chuyển động gì, SFX gì, chữ gì, đoạn nào có thể thành clip ngắn. Gửi người dùng duyệt rồi mới dựng.
+4. Lên storyboard trước khi dựng: từng cảnh làm gì, chuyển động gì, SFX gì, chữ gì. Gửi người dùng duyệt rồi mới dựng.
 5. Video hoạt hình nhân vật chỉ làm 2D hoặc 2.5D (cắt lớp, parallax, đổi pose, chuyển động nhẹ khi đứng yên); không làm 3D.
-6. Mỗi cảnh một thư mục project HyperFrames riêng, đặt trong thư mục `Dựng/Canh-XX` của thư mục Drive dự án (cảnh mới thì tạo `Canh-XX` mới, `npx hyperframes init` trong đó; clip ngắn thì `Dựng/Ngan-XX`). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project. Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` của bộ skill vào thư mục cảnh mới; nếu `init` đã tạo hai file này thì chèn nội dung mẫu lên đầu, giữ phần cũ bên dưới.
+6. Mỗi cảnh một thư mục project HyperFrames riêng, đặt trong thư mục `Dựng/Canh-XX` của thư mục Drive dự án (cảnh mới thì tạo `Canh-XX` mới, `npx hyperframes init` trong đó; clip ngắn, khi được yêu cầu, thì `Dựng/Ngan-XX`). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project. Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` của bộ skill vào thư mục cảnh mới; nếu `init` đã tạo hai file này thì chèn nội dung mẫu lên đầu, giữ phần cũ bên dưới.
 7. Âm thanh: giọng nói rõ hơn nền; nền tự giảm khi có lời; cả bài khoảng −14 LUFS, đỉnh không quá −1 dB.
 8. Chất lượng quan trọng hơn tốc độ.
 9. Dựng xong: soát bằng `npx hyperframes check`, rồi mở bản xem thử và chia link theo skill `hyperframes-preview-lan`. Không render mp4 nếu chưa được yêu cầu xuất final.
@@ -53,8 +53,8 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
 
-## Khung hình: một clip full 16:9, sau đó nhiều clip ngắn 9:16
-Đây là mặc định. Dự án nào người dùng dặn khác thì theo lời dặn.
+## Khung hình: clip full 16:9, clip ngắn 9:16 khi được yêu cầu
+Mặc định chỉ làm clip full. Clip ngắn là phần tùy chọn: người dùng yêu cầu thì mới làm. Dự án nào người dùng dặn khác thì theo lời dặn.
 
 | | Clip full | Clip ngắn |
 |---|---|---|
@@ -64,8 +64,8 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 | Thư mục | `Dựng/Canh-XX`, mỗi cảnh một thư mục | `Dựng/Ngan-XX`, mỗi clip một thư mục |
 | Tạo project | `npx hyperframes init --resolution landscape` | `npx hyperframes init --resolution portrait` |
 
-1. **Làm clip full trước.** Clip ngắn chỉ bắt đầu dựng sau khi clip full đã được duyệt và xuất final, để không phải sửa hai lần. Người dùng muốn ra clip ngắn sớm hơn thì chỉ lấy từ cảnh đã được duyệt.
-2. **Chuẩn bị từ storyboard của clip full.** Đánh dấu đoạn nào có thể thành clip ngắn. Nhân vật và đạo cụ để thành lớp riêng, nền trong suốt. Nền mới nên cao từ 1920 px trở lên: nền 1920×1080 cắt ra khung dọc chỉ còn khoảng 608×1080, phóng lên sẽ mờ. Nền có sẵn không đủ cao thì báo người dùng trước khi dựng clip ngắn.
+1. **Chỉ làm clip ngắn khi người dùng yêu cầu.** Chưa yêu cầu thì không chọn đoạn, không tạo `Ngan-XX`, không dựng; xuất xong clip full là xong việc. Người dùng yêu cầu lúc nào cũng được, nhưng chỉ lấy từ cảnh đã được duyệt. Clip full chưa xuất final thì báo một câu: cảnh gốc sửa sau đó thì clip ngắn có thể phải sửa theo. Các mục 2 đến 7 chỉ áp dụng khi đã có yêu cầu này.
+2. **Kiểm hình trước khi dựng.** Khung dọc cần nền cao từ 1920 px trở lên: nền 1920×1080 cắt ra khung dọc chỉ còn khoảng 608×1080, phóng lên sẽ mờ. Nền không đủ cao, hoặc nhân vật dính liền nền, thì báo người dùng cần vẽ thêm gì trước khi dựng.
 3. **Chọn đoạn.** Gửi người dùng bảng đề xuất để duyệt: tên clip, lấy từ cảnh nào, giây nào, dài bao lâu, 2 giây đầu có gì để giữ người xem, câu kết. Mỗi clip phải xem riêng vẫn hiểu, không cắt ngang câu thoại, cuối clip mời xem clip full. Duyệt xong mới dựng.
 4. **Sắp lại bố cục cho khung dọc.** Dùng lại hình, tiếng và nhịp của cảnh gốc; đặt lại vị trí nhân vật, nền, chữ và chuyển động máy quay. Không cắt giữa khung ngang cho nhanh, không chèn viền đen hay nền mờ trên dưới, trừ khi người dùng đồng ý.
 5. **Vùng an toàn.** Nút bấm và chú thích của app che mất một phần khung. Mặt nhân vật và chữ quan trọng nằm cách mép trên 290 px, mép dưới 670 px, trái 120 px, phải 190 px (trên khung 1080×1920). Nền vẫn phủ kín khung. Chữ to hơn bản ngang để đọc được trên điện thoại.

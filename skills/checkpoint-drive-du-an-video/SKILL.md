@@ -46,5 +46,5 @@ Tạo thư mục "Checkpoint" trong thư mục dự án và một Google Sheet t
 - Tab "Ai đang giữ cảnh": 4 cột như luật 7, mỗi cảnh một dòng; tiêu đề in đậm và cố định; tô vàng dòng có người đang giữ.
 - Tab "Góp ý": 8 cột như luật 8; "Trạng thái" có danh sách chọn Mới / Đang sửa / Đã sửa / Chưa sửa / Cần quyết; ô "Mới" tô vàng, "Đã sửa" tô xanh.
 - Tab "Đọc trước": 5 đến 7 dòng giải thích cách ghi bằng lời thường (như các luật trên), có một dòng nhắc giữ cảnh trước khi sửa và một dòng chỉ chỗ ghi góp ý.
-- Thư mục "Dựng" trong thư mục dự án, mỗi cảnh một thư mục con `Canh-XX` chứa project HyperFrames của cảnh đó; clip ngắn 9:16 nằm trong `Ngan-XX`, tạo khi bắt đầu làm clip ngắn.
+- Thư mục "Dựng" trong thư mục dự án, mỗi cảnh một thư mục con `Canh-XX` chứa project HyperFrames của cảnh đó; clip ngắn 9:16 nằm trong `Ngan-XX`, chỉ tạo khi người dùng yêu cầu làm clip ngắn.
 Gửi link cho team qua kênh nội bộ, rồi dùng chung các luật trên.

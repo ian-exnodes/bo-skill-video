@@ -43,9 +43,9 @@ Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để
 Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` vào mỗi thư mục `Dựng/Canh-XX` hoặc `Dựng/Ngan-XX` (trợ lý tự làm khi tạo cảnh mới).
 
 ## Khung hình
-Clip full khung ngang 16:9 để đăng YouTube, làm trước, nằm trong `Dựng/Canh-XX`. Sau đó lấy các đoạn hay làm clip ngắn khung dọc 9:16 cho TikTok và YouTube Shorts, nằm trong `Dựng/Ngan-XX`. Chi tiết ở mục "Khung hình" của `quy-trinh-video-hyperframes`.
+Clip full khung ngang 16:9 để đăng YouTube, nằm trong `Dựng/Canh-XX`. Clip ngắn khung dọc 9:16 cho TikTok và YouTube Shorts là tùy chọn: khi nào cần thì nhờ trợ lý, trợ lý không tự làm. Clip ngắn nằm trong `Dựng/Ngan-XX`. Chi tiết ở mục "Khung hình" của `quy-trinh-video-hyperframes`.
 
 ## Cách dùng hằng ngày
-- Làm clip ngắn: "chọn giúp 3 đoạn làm clip ngắn 9:16 từ clip full, gửi mình duyệt trước".
+- Khi cần clip ngắn: "chọn giúp 3 đoạn làm clip ngắn 9:16 từ clip full, gửi mình duyệt trước".
 - Ví dụ: "làm cảnh 02 theo kịch bản trong thư mục Drive <link>". Link thư mục Drive dự án do người quản lý gửi riêng. Trợ lý gửi storyboard để bạn duyệt, dựng xong thì gửi 2 link: `http://localhost:3002` (trên máy bạn) và `http://192.168.x.x:3002` (cho teammate cùng wifi; máy bạn phải đang bật).
 - Tự chia link mà không cần trợ lý: `node ~/.bo-skill-video/skills/hyperframes-preview-lan/scripts/lan-preview.mjs <thư mục project>`.
