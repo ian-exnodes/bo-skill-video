@@ -1,6 +1,6 @@
 ---
 name: quy-trinh-video-hyperframes
-description: Use when making or editing a video, motion graphic or 2D/2.5D animated scene with HyperFrames from a team's shared Drive assets and script.
+description: Use when opening or reviewing a shared Drive HyperFrames preview, or making or editing a video, motion graphic or 2D/2.5D animated scene from a team's shared Drive assets and script.
 ---
 
 # Quy trình làm video bằng HyperFrames (bộ skill dùng chung của team)
@@ -38,6 +38,13 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 2. `npx --yes hyperframes --version` phải in ra số phiên bản. Lỗi: kiểm tra mạng và Node 22.
 3. Skill chính của HyperFrames (`hyperframes`, `hyperframes-cli`, `media-use`...) đã có trong app đang dùng. Thiếu: người dùng chạy `npx hyperframes skills` trong terminal, rồi mở cuộc trò chuyện mới. Trên máy cloud thì tự chạy `npx --yes hyperframes skills` trong workspace rồi đọc skill `hyperframes` vừa tải.
 4. App đang dùng có quyền chạy lệnh (xem bảng "Bạn đang chạy ở đâu").
+
+## Kiểm tra đúng bản cảnh trước khi mở hoặc sửa (Desktop)
+
+- Khi mở Codex Desktop, chọn `$quy-trinh-video-hyperframes` từ danh sách skill để gọi rõ ràng. Nếu không thấy, dừng trước khi mở project: kiểm tra cài đặt skill theo README, rồi mở lại Codex nếu skill chưa hiện.
+- Thư mục đang mở, Git worktree, bản export hay bản đã tải lần trước **không phải nguồn chuẩn**. Nguồn chuẩn của team là đúng thư mục dự án được người dùng chỉ trên Google Drive, dưới `Dựng/Canh-XX` hoặc `Dựng/Ngan-XX`. Không tự chọn thư mục trùng tên hay dùng bản local vì tiện hơn.
+- Mỗi yêu cầu mới: xác định link/ID thư mục Drive của đúng cảnh; kiểm tra bản hiện có trên Drive bằng nguồn đã được cấp quyền (Drive web hoặc kết nối Drive). Dùng thư mục Google Drive for desktop đã đồng bộ và khớp bản đó, hoặc lấy **cả thư mục cảnh** mới vào thư mục làm việc riêng để giữ đường dẫn tương đối. So các file sẽ dùng, gồm `watch.html`, composition và asset liên quan, với bản trên Drive (ưu tiên đối chiếu checksum khi có). Không dùng timestamp trên máy hay việc preview mở được làm bằng chứng đã đồng bộ.
+- Trước khi mở preview hoặc sửa, báo ba thứ: **skill + phiên bản**, **link thư mục cảnh trên Drive + dấu hiệu đối chiếu bản**, **đường dẫn tuyệt đối đang dùng**. Chưa xác minh được Drive, còn pending sync, hoặc bản đang mở không khớp thì dừng; không tự chạy bản cũ. Nếu bản local có sửa chưa đẩy, giữ nguyên và dùng thư mục khác để xem bản Drive. Chỉ xem thì không ghi Drive, không ghi sổ Checkpoint, không render MP4.
 
 ## Rules
 1. Đọc skill `hyperframes` (của HyperFrames) trước khi viết hay sửa composition.
