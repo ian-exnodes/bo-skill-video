@@ -46,12 +46,23 @@ Chạy và kiểm từng mục. Thiếu mục nào thì dừng lại, chỉ ngư
 4. Lên storyboard trước khi dựng: từng cảnh làm gì, chuyển động gì, SFX gì, chữ gì. Gửi người dùng duyệt rồi mới dựng.
 5. Video hoạt hình nhân vật chỉ làm 2D hoặc 2.5D (cắt lớp, parallax, đổi pose, chuyển động nhẹ khi đứng yên); không làm 3D.
 6. Mỗi cảnh một thư mục project HyperFrames riêng, đặt trong thư mục `Dựng/Canh-XX` của thư mục Drive dự án (cảnh mới thì tạo `Canh-XX` mới, `npx hyperframes init` trong đó; clip ngắn, khi được yêu cầu, thì `Dựng/Ngan-XX`). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project. Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` của bộ skill vào thư mục cảnh mới; nếu `init` đã tạo hai file này thì chèn nội dung mẫu lên đầu, giữ phần cũ bên dưới.
-7. Âm thanh: giọng nói rõ hơn nền; nền tự giảm khi có lời; cả bài khoảng −14 LUFS, đỉnh không quá −1 dB.
+7. Âm thanh: bắt buộc tách Visual, BGM, SFX và Voice-over theo mục "Track độc lập" bên dưới. Mặc định để trống Voice-over cho team cung cấp; không tự tạo giọng AI/TTS. Khi có giọng thật, giọng nói rõ hơn nền; nền tự giảm khi có lời; cả bài khoảng −14 LUFS, đỉnh không quá −1 dB.
 8. Chất lượng quan trọng hơn tốc độ.
 9. Dựng xong: soát bằng `npx hyperframes check`, rồi mở bản xem thử và chia link theo skill `hyperframes-preview-lan`. Không render mp4 nếu chưa được yêu cầu xuất final.
 10. Nhận góp ý theo lô, từ tab "Góp ý" của sổ Checkpoint và từ chat. Trả lời kèm 3 danh sách: đã sửa / chưa sửa (lý do) / cần người dùng quyết, và cập nhật cột "Trạng thái" của từng dòng góp ý.
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
+
+## Track độc lập (bắt buộc cho mọi cảnh và clip ngắn)
+
+- **Visual:** giữ riêng hình ảnh, animation và timeline; thời lượng cảnh theo storyboard đã duyệt. Preview phải chạy được khi tất cả track âm thanh trống hoặc tắt; không dùng thời gian phát của file audio làm đồng hồ chính.
+- **BGM:** nhạc nền riêng, để trống nếu chưa có nhạc được duyệt.
+- **SFX:** hiệu ứng và ambience riêng, không chứa lời dẫn hay thoại. Ghi nguồn/giấy phép trong `NGUON.md`.
+- **Voice-over:** để trống mặc định, team sẽ cung cấp file giọng thật sau. Không tự sinh, thu giả hay chèn giọng AI/TTS kể cả bản nháp, trừ khi người dùng yêu cầu rõ ràng. Không suy diễn nội dung thoại ngoài kịch bản.
+- Lưu asset từng track riêng theo tên nhất quán, ví dụ `assets/scene03-bgm.mp3`, `assets/scene03-sfx.mp3`, `assets/scene03-voice.mp3` (track chưa có nội dung dùng slot trống hoặc file im lặng được ghi rõ). Mỗi track có start, duration, track index riêng và gain/mute độc lập. Không nhúng voice vào BGM/SFX hay dùng file mix chung làm nguồn duy nhất.
+- Khi nhận voice của team, chỉ thay/nhập track Voice-over, căn offset theo storyboard và timeline hiện hữu; không đổi visual hoặc SFX nếu chưa được duyệt. Preview cho phép nghe riêng, tắt/bật và chỉnh âm lượng từng track; seek/pause/resume đồng bộ với timeline kể cả khi thiếu audio.
+- Với cảnh cũ đã trộn voice vào một file: giữ bản mix cũ để đối chiếu, không tự xoá hay ghi đè. Tìm stem gốc; nếu không có, báo rõ hạn chế, dựng lại SFX sạch khi cần và ghi nguồn. Không gọi SFX tái tạo là stem gốc.
+- Trước bàn giao: kiểm tra chạy đủ thời lượng khi Voice-over trống, không phát giọng AI, BGM/SFX không lẫn thoại, thay voice không đổi visual, phát/tạm dừng/tua đúng mốc và file track riêng tồn tại. Đẩy các file đã đổi lên đúng thư mục cảnh Drive theo quy tắc giữ cảnh, lưu bản cũ và ghi Checkpoint; chỉ mix chung khi xuất final theo yêu cầu.
 
 ## Khung hình: clip full 16:9, clip ngắn 9:16 khi được yêu cầu
 Mặc định chỉ làm clip full. Clip ngắn là phần tùy chọn: người dùng yêu cầu thì mới làm. Dự án nào người dùng dặn khác thì theo lời dặn.
