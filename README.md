@@ -2,10 +2,13 @@
 
 Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần rồi dùng bản đã cài. Cập nhật riêng khi cần, không phải trước mỗi việc video.
 
-Gồm 3 skill:
+Gồm 5 skill:
 - **quy-trinh-video-hyperframes**: các bước từ kịch bản tới bản xem thử, kèm kiểm tra cài đặt.
 - **hyperframes-preview-lan**: luôn gửi bản xem thử kèm link cho người cùng mạng LAN; chỉ xuất mp4 khi nói "render" hoặc "xuất final".
 - **checkpoint-drive-du-an-video**: thêm, sửa, xoá file nào trong thư mục Drive dự án đều ghi vào sổ Checkpoint.
+
+- **sound-design-sfx**: gợi ý Freesound, Mixkit, BBC Sound Effects khi cần tiếng mới.
+- **qa-qc-video**: kiểm chất lượng sau khi chỉnh một cảnh hoặc trước render MP4, trả góp ý theo timecode.
 
 ## Cài (mỗi máy một lần)
 1. Cài **Node 22 trở lên**: tải bản LTS ở https://nodejs.org rồi cài như phần mềm bình thường.
@@ -13,7 +16,7 @@ Gồm 3 skill:
    ```
    node -e "fetch('https://raw.githubusercontent.com/ian-exnodes/bo-skill-video/main/cap-nhat.mjs').then(r=>r.text()).then(t=>import('data:text/javascript,'+encodeURIComponent(t)))"
    ```
-   Lệnh này tải bộ skill về `~/.bo-skill-video`, chép 3 skill vào Claude và Codex, rồi cài **HyperFrames** và skill của HyperFrames. Có câu hỏi thì chọn mặc định. Không cần tài khoản GitHub; máy có git thì nó dùng git, không có thì tải bản nén.
+   Lệnh này tải bộ skill về `~/.bo-skill-video`, chép các skill vào Claude và Codex, rồi cài **HyperFrames** và skill của HyperFrames. Có câu hỏi thì chọn mặc định. Không cần tài khoản GitHub; máy có git thì nó dùng git, không có thì tải bản nén.
 3. Mở cuộc trò chuyện **mới** rồi gõ: `kiểm tra cài đặt quy trình video`.
 
 Đã cài bản zip cũ thì vẫn làm bước 2 một lần, bản mới sẽ ghi đè lên bản cũ.

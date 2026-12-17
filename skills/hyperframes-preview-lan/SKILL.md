@@ -27,4 +27,4 @@ description: Use when showing a HyperFrames video for review, sharing a preview 
 5. Không chạy `npx hyperframes preview` trơn để chia link LAN: mặc định nó chỉ mở trên chính máy đó và chặn máy khác (lỗi 403 "host is not allowed").
 6. Soát nhẹ trước khi gửi: `npx hyperframes check` trong thư mục project. Chỉ chụp vài khung hình (`npx hyperframes snapshot --at 1,5,9`) khi cần xem một chỗ cụ thể; không chụp kiểm từng frame vì tốn thời gian và token.
 7. Xem xong thì tắt: `npx hyperframes preview --stop` trong thư mục project.
-8. Khi được phép render: `npx hyperframes render` trong thư mục project, báo đường dẫn file mp4, độ dài và độ phân giải.
+8. Khi được phép render: kiểm bản dự kiến xuất theo [qa-qc-video](../qa-qc-video/SKILL.md), trả góp ý theo timecode và xử lý lỗi chặn trước khi chạy `npx hyperframes render` trong thư mục project, báo đường dẫn file mp4, độ dài và độ phân giải.

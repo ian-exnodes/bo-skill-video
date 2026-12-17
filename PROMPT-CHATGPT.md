@@ -13,7 +13,7 @@ Dùng tiếng Việt, lời thường. Làm việc trong Codex Cloud và Màn h�
 
 ## 0. Lấy luật của team (mỗi chat mới làm lại, vì máy cloud bắt đầu trống)
 - Thư mục home của máy cloud thường chỉ đọc, nên không chạy lệnh cài `cap-nhat.mjs`. Bộ skill đã nằm ở `./bo-skill-video` (người dùng dặn clone); chưa có thì clone như câu trên. Báo người dùng mã bản đang dùng.
-- Đọc và làm theo 3 skill: `quy-trinh-video-hyperframes`, `checkpoint-drive-du-an-video`, `hyperframes-preview-lan`. Chỗ nào skill nói "Google Drive bản máy tính", "Terminal", "link LAN" hay `~/.bo-skill-video` thì làm theo cách cloud trong file này.
+- Đọc `quy-trinh-video-hyperframes` để chọn skill theo yêu cầu. Khi cần SFX đọc `sound-design-sfx`; sau khi chỉnh cảnh hoặc trước render MP4 đọc `qa-qc-video`. Chỉ xem preview/Checkpoint không cần QA/QC đầy đủ. Chỗ nào skill nói "Google Drive bản máy tính", "Terminal", "link LAN" hay `~/.bo-skill-video` thì làm theo cách cloud trong file này.
 - Kiểm tra `node --version` (từ 22 trở lên) và `npx --yes hyperframes --version`, rồi `npx --yes hyperframes skills` và đọc skill `hyperframes`. Lỗi thì báo người dùng rồi dừng.
 
 ## 1. Setup và tìm đúng bản

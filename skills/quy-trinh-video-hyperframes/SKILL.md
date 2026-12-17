@@ -5,10 +5,16 @@ description: Use when opening or reviewing a shared Drive HyperFrames preview, o
 
 # Quy trình làm video bằng HyperFrames (bộ skill dùng chung của team)
 
-Bộ này gồm 3 skill dùng cùng nhau:
+Bộ này gồm 5 skill, chọn theo việc:
 - `quy-trinh-video-hyperframes` (skill này): các bước từ kịch bản tới bản xem thử.
 - `hyperframes-preview-lan`: mở bản xem thử, chia link LAN, chỉ render khi xuất final.
 - `checkpoint-drive-du-an-video`: ghi mọi thay đổi file trong thư mục Drive dự án, giữ cảnh, sổ góp ý.
+- `sound-design-sfx`: gợi ý nguồn SFX, từ khóa và kiểm giấy phép.
+- `qa-qc-video`: kiểm sau chỉnh cảnh hoặc trước render MP4, trả góp ý theo timecode.
+
+## Chọn thêm skill khi cần
+- Hỏi nguồn SFX hoặc task thật sự cần tiếng mới/thay thế: đọc [sound-design-sfx](../sound-design-sfx/SKILL.md) và gợi ý Freesound, Mixkit, BBC Sound Effects cho người đang làm.
+- Sau khi chỉnh một cảnh hoặc trước khi render MP4: đọc [qa-qc-video](../qa-qc-video/SKILL.md), xem bản thật và trả góp ý theo timecode. Chỉ xem preview hoặc Checkpoint thì không chạy QA/QC đầy đủ.
 
 ## Luật số 1: đọc skill trước khi tính làm gì
 - Trước khi lên kế hoạch hay làm bất cứ việc gì, và lại một lần nữa ở **mỗi yêu cầu mới** của người dùng trong cùng cuộc trò chuyện, mở và đọc lại SKILL.md của skill liên quan (skill này, cộng `checkpoint-drive-du-an-video` khi đụng tới Drive hay sổ, `hyperframes-preview-lan` khi mở bản xem thử hay render).
@@ -32,7 +38,7 @@ Nếu người dùng chỉ hỏi tiến độ, người giữ cảnh hoặc góp
 
 - **Desktop:** đọc và dùng bộ skill đang cài. Không chạy updater hay `git pull` trong các yêu cầu làm việc thường ngày, và không xin quyền ngoài sandbox chỉ để cập nhật skill. Báo bản đã đọc theo Luật số 1, không khẳng định mới nhất nếu chưa đối chiếu.
 - **Cài hoặc cập nhật Desktop** là việc riêng: chỉ hướng dẫn khi người dùng yêu cầu, skill thật sự thiếu, hoặc bản đang có thiếu chức năng cần cho việc được giao. Không chặn việc khác vẫn làm được. Mac: `node "$HOME/.bo-skill-video/cap-nhat.mjs"`. Windows PowerShell: `node "$env:USERPROFILE\.bo-skill-video\cap-nhat.mjs"`. Chưa có file thì dùng mục Cài trong README. Không tự cấp thêm quyền để chạy updater.
-- **Codex Cloud:** với việc mở preview, dựng hoặc sửa, tiếp tục setup theo `PROMPT-CHATGPT.md`: lấy bộ skill vào workspace nếu chưa có, đọc 3 `SKILL.md` ở `bo-skill-video/skills/`, dùng `./bo-skill-video` thay cho `~/.bo-skill-video`. Không chạy bộ cài Desktop. Với việc chỉ đọc Checkpoint, không cần tải HyperFrames hay kiểm tra runtime.
+- **Codex Cloud:** với việc mở preview, dựng hoặc sửa, tiếp tục setup theo `PROMPT-CHATGPT.md`: lấy bộ skill vào workspace nếu chưa có, đọc các `SKILL.md` cần thiết ở `bo-skill-video/skills/`, dùng `./bo-skill-video` thay cho `~/.bo-skill-video`. Không chạy bộ cài Desktop. Với việc chỉ đọc Checkpoint, không cần tải HyperFrames hay kiểm tra runtime.
 
 Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTML có sẵn, làm theo skill preview và dùng server phù hợp; không cài HyperFrames chỉ để đọc sổ. Khi cần dùng HyperFrames CLI, kiểm tra:
 1. `node --version` phải từ v22 trở lên. Thiếu: tải bản LTS ở https://nodejs.org rồi mở lại app.
@@ -56,7 +62,7 @@ Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTM
 6. Mỗi cảnh một thư mục project HyperFrames riêng, đặt trong thư mục `Dựng/Canh-XX` của thư mục Drive dự án (cảnh mới thì tạo `Canh-XX` mới, `npx hyperframes init` trong đó; clip ngắn, khi được yêu cầu, thì `Dựng/Ngan-XX`). Ghi nguồn SFX/nhạc và giấy phép vào file `NGUON.md` trong project. Chép `mau-thu-muc-canh/AGENTS.md` và `mau-thu-muc-canh/CLAUDE.md` của bộ skill vào thư mục cảnh mới; nếu `init` đã tạo hai file này thì chèn nội dung mẫu lên đầu, giữ phần cũ bên dưới.
 7. Âm thanh: bắt buộc tách Visual, BGM, SFX và Voice-over theo mục "Track độc lập" bên dưới. Mặc định để trống Voice-over cho team cung cấp; không tự tạo giọng AI/TTS. Khi có giọng thật, giọng nói rõ hơn nền; nền tự giảm khi có lời; cả bài khoảng −14 LUFS, đỉnh không quá −1 dB.
 8. Chất lượng quan trọng hơn tốc độ.
-9. Dựng xong: soát bằng `npx hyperframes check`, rồi mở bản xem thử và chia link theo skill `hyperframes-preview-lan`. Không render mp4 nếu chưa được yêu cầu xuất final.
+9. Sau khi chỉnh cảnh: QA/QC phần đổi theo `qa-qc-video`, trả góp ý theo timecode. Dựng xong: soát bằng `npx hyperframes check`, rồi mở bản xem thử và chia link theo skill `hyperframes-preview-lan`. Không render mp4 nếu chưa được yêu cầu xuất final.
 10. Nhận góp ý theo lô, từ tab "Góp ý" của sổ Checkpoint và từ chat. Trả lời kèm 3 danh sách: đã sửa / chưa sửa (lý do) / cần người dùng quyết, và cập nhật cột "Trạng thái" của từng dòng góp ý.
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
