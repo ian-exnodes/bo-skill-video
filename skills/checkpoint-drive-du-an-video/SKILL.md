@@ -1,6 +1,6 @@
 ---
 name: checkpoint-drive-du-an-video
-description: Use when adding, editing, deleting, renaming or moving any file in a shared video project Drive folder, when downloading assets from it for a build, or when reading or answering review notes for a scene.
+description: Use when adding, editing, deleting, renaming or moving any file in a shared video project Drive folder, when downloading assets from it for a build, when reading or answering review notes for a scene, or when checking the Checkpoint and showing a screenshot of its 20 latest log entries.
 ---
 
 # Checkpoint cho thư mục Drive dự án video
@@ -13,6 +13,12 @@ Mỗi dự án video có một thư mục Google Drive dùng chung (asset, kịc
 - Link thư mục Drive dự án do người dùng đưa (người quản lý gửi riêng cho team, không ghi trong bộ skill này vì bộ skill để công khai). Chưa có link thì hỏi người dùng trước khi làm.
 - Sổ Checkpoint là Google Sheet nằm trong thư mục con "Checkpoint" của thư mục dự án.
 - Có link rồi thì lưu vào file `DU-AN.md` trong thư mục project HyperFrames trên máy (tên dự án, link thư mục, link sổ) để lần sau dùng lại. Không đưa link này lên repo công khai nào.
+
+## Khi người dùng yêu cầu xem hoặc kiểm tra Checkpoint
+- Với “check checkpoint”, “xem checkpoint” hoặc yêu cầu tương tự, mở đúng sổ của dự án đang làm và đính kèm ảnh chụp tab **Nhật ký** chứa **20 dòng có dữ liệu mới nhất**. Câu hỏi hẹp về một cảnh vẫn được trả lời ngắn cùng ảnh, trừ khi người dùng yêu cầu chỉ lấy phần đó hoặc không cần ảnh. Đây là thao tác chỉ đọc: không ghi bù, đổi bộ lọc chung, sắp xếp hay sửa Sheet để chụp.
+- Dùng cột **Ngày giờ** theo giờ Việt Nam để xác định dòng mới nhất, không dựa vào thứ tự đang hiển thị hoặc chỉ lấy các dòng nhìn thấy. Nếu cùng thời điểm thì ưu tiên dòng có số hàng lớn hơn; bỏ qua dòng trống. Nếu có ít hơn 20 dòng thì chụp tất cả và ghi số dòng thực tế. Nếu không xác định được thứ tự do thiếu ngày giờ, nói rõ thay vì đoán.
+- Chụp từ màn hình của đúng sổ đang mở, kèm tiêu đề cột và giữ chữ đủ lớn để đọc. Nếu 20 dòng không vừa hoặc không nằm liền nhau, gửi vài ảnh đánh số, đủ các dòng đã chọn, thay vì thu nhỏ hoặc để lộ các dòng, tab hay thông tin tài khoản không liên quan. Chỉ đính kèm trong cuộc trò chuyện của người có quyền xem sổ. Có thể kèm link đúng tab và vài ý đáng chú ý; không thay ảnh bằng bản tóm tắt khi chụp được.
+- Nếu không có trình duyệt đã được cấp quyền hoặc không thể chụp và đính kèm, nói rõ bị chặn ở đâu. Nếu vẫn đọc được dữ liệu, gửi bảng 20 dòng tương ứng và link tab để xem tiếp; ghi rõ đây là bảng thay thế, không gọi là ảnh chụp. Quy tắc này không buộc chụp khi chỉ đọc Checkpoint nội bộ để dựng video.
 
 ## Rules
 Sổ dùng chung cho cả team nên 7 cột đầu chỉ dùng chữ thường ngày: không mã số, không thuật ngữ. Mã phiên bản chỉ nằm ở cột cuối "Bản skill".
