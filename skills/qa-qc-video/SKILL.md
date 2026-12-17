@@ -6,7 +6,7 @@ description: Use only when checking an edited video scene before handoff or prep
 # QA/QC video theo timecode
 
 ## Khi chạy
-- **Chỉnh một cảnh:** sau khi có bản sửa, xem đoạn đã chỉnh, đoạn trước/sau và điểm nối liên quan. Khi cần, phát hết cảnh để phát hiện lỗi lan sang chỗ khác. Nếu trùng với bước chuẩn bị render, kiểm theo phạm vi rộng hơn một lần, không lặp cùng kết quả.
+- **Chỉnh một cảnh:** sau khi có bản sửa, xem đoạn đã chỉnh, đoạn trước/sau và điểm nối liên quan. Trên Cloud dùng bản mới trong **Xem trước trang web** theo skill `hyperframes-preview-lan`; không suy ra QA đạt từ thẻ hiện hoặc HTTP 200. Khi cần, phát hết cảnh để phát hiện lỗi lan sang chỗ khác. Nếu trùng với bước chuẩn bị render, kiểm theo phạm vi rộng hơn một lần, không lặp cùng kết quả.
 - **Chuẩn bị render MP4:** xem đúng phiên bản dự kiến xuất, phát từ đầu đến cuối với mix dự kiến. Đối chiếu brief, các cảnh/góp ý đã duyệt và thông số xuất trước khi gọi render.
 - **Không tự chạy QA/QC đầy đủ** khi chỉ mở preview, chỉ đọc Checkpoint, tìm SFX hoặc cập nhật trạng thái. Kiểm kỹ thuật tối thiểu của player (mở, phát, tua, tiếng) vẫn thuộc skill preview, không phải QA/QC nội dung.
 

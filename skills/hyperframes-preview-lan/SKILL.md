@@ -1,19 +1,20 @@
 ---
 name: hyperframes-preview-lan
-description: Use when showing a HyperFrames video for review, sharing a preview link with teammates on the same network, or when someone asks to render or export an mp4.
+description: Use when opening a HyperFrames preview, reviewing or applying video feedback, editing a scene, or preparing an explicit MP4 export. On Cloud, prefer the native web preview.
 ---
 
-# Xem thử HyperFrames qua mạng LAN, chỉ render khi xuất final
+# Xem thử HyperFrames trên web hoặc LAN, chỉ render khi xuất final
 
 ## Cần có trước
-- Node 22 trở lên và HyperFrames (xem skill `quy-trinh-video-hyperframes`, mục "Kiểm tra cài đặt"). Thiếu thì dừng lại và chỉ người dùng cách cài, không tự làm tiếp.
-- Skill này cần app có quyền chạy lệnh: Claude Code (tab Code trong Claude Desktop, hoặc terminal), Codex (app hoặc terminal), hoặc ChatGPT web có Codex Cloud và "Màn hình làm việc". Khung chat thường không có quyền chạy lệnh thì không mở được bản xem thử.
+- Cảnh có `watch.html` chạy độc lập chỉ cần HTTP server phù hợp. Chỉ kiểm tra Node 22+ và HyperFrames khi dùng CLI để mở composition, dựng hoặc render (xem `quy-trinh-video-hyperframes`).
+- Cần môi trường chạy lệnh như Codex Cloud, Codex Desktop hoặc Claude Code; **Màn hình làm việc** không phải điều kiện mở HTTP Preview.
 
 ## Trên máy cloud (ChatGPT web, Codex Cloud)
-- Trên Codex Cloud, không gửi link LAN. Mở HTML qua **HTTP Previews** của đúng task và cổng server, theo mục **Xem bản dựng và góp ý** của [PROMPT-CHATGPT.md](../../PROMPT-CHATGPT.md). Chỉ dùng `localhost` khi Chrome và server cùng môi trường và đã xác minh mở được; nếu 403 hoặc không thấy HTTP Previews, báo chỗ kẹt, không tự chuyển sang MP4.
-- Người khác muốn xem thì đẩy bản đã sửa lên `Dựng/Canh-XX` trên Drive (theo `quy-trinh-video-hyperframes`), họ tải về và mở `watch.html`.
-- Script `lan-preview.mjs` nằm ở `./bo-skill-video/skills/hyperframes-preview-lan/scripts/` thay cho `~/.bo-skill-video/...`.
-- Các luật bên dưới vẫn áp dụng, trừ phần link LAN.
+- **Mặc định bàn giao bằng thẻ “Xem trước trang web” (Web Preview) của chính task**, tức cổng HTTP Preview được chuyển tiếp qua HTTPS riêng. Áp dụng khi người dùng muốn xem cảnh, muốn góp ý trên video hoặc muốn sửa video. Không mặc định gửi stream “Màn hình làm việc”, `localhost`, IP LAN hay MP4. Có thể dùng trình duyệt nội bộ chỉ để tự kiểm tra playback hoặc chẩn đoán.
+- Khi xem: mở đúng cảnh/bản Drive đã đối chiếu. Khi góp ý trên video: mở bản đó trước, trả góp ý kèm timecode và ghi rõ tính từ đầu cảnh hay bản ghép. Khi chỉnh: mở bản gốc trước để đối chiếu, sau khi sửa mở lại bản mới bằng cùng cơ chế, kiểm tra đoạn sửa và hai đầu nối, gửi thẻ của bản mới. Nếu tái sử dụng URL, làm mới và kiểm bản mới trước khi bàn giao.
+- Làm theo [cách mở HTTP Preview](../../PROMPT-CHATGPT.md#2-xem-bản-dựng-và-góp-ý): giữ server chạy trong phạm vi cảnh, gắn đúng cổng cho task, mở đúng `/watch.html` hoặc đường dẫn Studio. Kiểm tra mở, phát, tạm dừng/tua và âm thanh nếu có. HTTP 200 trong VM hoặc stream Desktop chạy không chứng minh thẻ phía người dùng phát được; chưa tự kiểm được thì nói rõ bước nào đã kiểm, không nói đã phát thành công.
+- Ưu tiên thẻ thật do Codex cung cấp. Nếu giao diện không cho hiện thẻ nhưng có link HTTPS riêng chính thức của task, gửi link đó làm phương án kế tiếp và nói rõ. Nếu không có cả hai hoặc gặp 403/503, chẩn đoán server/cổng/cầu nối theo hướng dẫn Cloud; báo lỗi thực tế, không tự tạo tunnel công khai, không đổi MP4. Người khác dùng task riêng có quyền Drive hoặc mở bản Drive theo quy trình, không chia URL riêng của task.
+- Script `lan-preview.mjs` và các luật link LAN bên dưới chỉ dành cho Desktop/LAN; không dùng LAN làm đường bàn giao trên Cloud.
 
 ## Rules
 1. Luôn xuất preview thay vì render mp4. Chỉ render mp4 khi cần xuất bản final, tức là người dùng nói rõ "render", "xuất final" hoặc "xuất mp4".

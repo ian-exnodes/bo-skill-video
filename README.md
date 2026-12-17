@@ -4,7 +4,7 @@ Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex**
 
 Gồm 5 skill:
 - **quy-trinh-video-hyperframes**: các bước từ kịch bản tới bản xem thử, kèm kiểm tra cài đặt.
-- **hyperframes-preview-lan**: luôn gửi bản xem thử kèm link cho người cùng mạng LAN; chỉ xuất mp4 khi nói "render" hoặc "xuất final".
+- **hyperframes-preview-lan**: mặc định dùng **Xem trước trang web** trên Cloud khi xem, góp ý trên video hoặc chỉnh cảnh; link LAN chỉ dùng local. Chỉ xuất MP4 khi được yêu cầu.
 - **checkpoint-drive-du-an-video**: thêm, sửa, xoá file nào trong thư mục Drive dự án đều ghi vào sổ Checkpoint.
 
 - **sound-design-sfx**: gợi ý Freesound, Mixkit, BBC Sound Effects khi cần tiếng mới.

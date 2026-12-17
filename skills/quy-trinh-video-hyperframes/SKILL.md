@@ -7,12 +7,13 @@ description: Use when opening or reviewing a shared Drive HyperFrames preview, o
 
 Bộ này gồm 5 skill, chọn theo việc:
 - `quy-trinh-video-hyperframes` (skill này): các bước từ kịch bản tới bản xem thử.
-- `hyperframes-preview-lan`: mở bản xem thử, chia link LAN, chỉ render khi xuất final.
+- `hyperframes-preview-lan`: bàn giao bằng thẻ Xem trước trang web trên Cloud, hoặc link LAN trên máy local; chỉ render khi xuất final.
 - `checkpoint-drive-du-an-video`: ghi mọi thay đổi file trong thư mục Drive dự án, giữ cảnh, sổ góp ý.
 - `sound-design-sfx`: gợi ý nguồn SFX, từ khóa và kiểm giấy phép.
 - `qa-qc-video`: kiểm sau chỉnh cảnh hoặc trước render MP4, trả góp ý theo timecode.
 
 ## Chọn thêm skill khi cần
+- Khi xem preview, góp ý dựa trên video hoặc chỉnh cảnh: đọc [hyperframes-preview-lan](../hyperframes-preview-lan/SKILL.md). Trên Cloud mở thẻ **Xem trước trang web** đúng cảnh. Khi chỉnh, xem bản gốc để đối chiếu và gửi preview mới sau khi sửa; khi góp ý, kèm mốc thời gian. Đọc tiến độ/góp ý đã ghi sẵn mà không cần xem video thì vẫn chỉ đọc Checkpoint.
 - Hỏi nguồn SFX hoặc task thật sự cần tiếng mới/thay thế: đọc [sound-design-sfx](../sound-design-sfx/SKILL.md) và gợi ý Freesound, Mixkit, BBC Sound Effects cho người đang làm.
 - Sau khi chỉnh một cảnh hoặc trước khi render MP4: đọc [qa-qc-video](../qa-qc-video/SKILL.md), xem bản thật và trả góp ý theo timecode. Chỉ xem preview hoặc Checkpoint thì không chạy QA/QC đầy đủ.
 
@@ -26,7 +27,7 @@ Bộ này gồm 5 skill, chọn theo việc:
 | Chỗ chạy | Thư mục bộ skill | Mở bản xem thử | Lấy và đẩy file Drive |
 |---|---|---|---|
 | Claude Code / tab Code của Claude Desktop, Codex app hay terminal (trên máy) | `~/.bo-skill-video` | link LAN theo `hyperframes-preview-lan` | thư mục Google Drive bản máy tính |
-| ChatGPT web có Codex Cloud và "Màn hình làm việc" (máy cloud) | `./bo-skill-video` trong workspace của chat | Link HTTPS từ **HTTP Previews** của task nếu có ([hướng dẫn Cloud](../../PROMPT-CHATGPT.md#2-xem-bản-dựng-và-góp-ý)) | kết nối Google Drive của chat |
+| Codex Cloud (web, mobile hoặc desktop chọn Cloud) | Bộ skill cloud đã xác minh của task | Thẻ **Xem trước trang web**, dùng HTTPS từ HTTP Previews của đúng task ([hướng dẫn Cloud](../../PROMPT-CHATGPT.md#2-xem-bản-dựng-và-góp-ý)) | kết nối Google Drive của chat |
 
 Khung chat thường không có quyền chạy lệnh (không có Codex Cloud hay tab Code) thì không dựng được: báo người dùng chuyển sang một trong các chỗ trên.
 
@@ -103,7 +104,7 @@ Mặc định chỉ làm clip full. Clip ngắn là phần tùy chọn: người
 Team không chuyền nhau file mp4 (render lâu, sửa từng khung rất cực). Thứ được chia sẻ là chính thư mục project trong `Dựng/Canh-XX`, ai cũng mở xem thử và sửa tiếp được.
 1. Giữ cảnh trước khi sửa: ghi tên và giờ vào tab "Ai đang giữ cảnh" của sổ Checkpoint. Cảnh đang có tên người khác thì không sửa, báo người dùng hỏi người đó (cảnh giữ quá 4 giờ không có dòng Nhật ký mới thì nhắc người dùng là có thể đã bị quên). Sửa xong: ghi Nhật ký rồi xoá tên để trả cảnh.
 2. Mở để sửa trên máy: cài Google Drive bản máy tính; thư mục dự án do người khác chia sẻ thì trên web Drive bấm chuột phải → "Sắp xếp" → "Thêm lối tắt vào Drive" để nó hiện trong ổ Drive trên máy. Mở Claude Code hoặc Codex ngay trong thư mục `Canh-XX` đó. Trên máy cloud: tải thư mục cảnh qua kết nối Drive vào workspace, giữ nguyên cây thư mục.
-3. Chỉ xem: tải cả thư mục cảnh về. Project có file `watch.html` chạy độc lập thì bấm đúp là xem được, không cần cài gì; không có thì nhờ trợ lý mở bản xem thử theo skill `hyperframes-preview-lan`.
+3. Chỉ xem: trên Cloud dùng thẻ **Xem trước trang web** của task; trên máy local tải cả thư mục cảnh về và mở `watch.html` nếu nó chạy độc lập, hoặc dùng skill `hyperframes-preview-lan`.
 4. Nếu đã dựng ở một thư mục khác (không phải thư mục Drive, kể cả workspace trên máy cloud), mỗi lần sửa xong phải đẩy lại các file đã đổi lên `Dựng/Canh-XX` và ghi Nhật ký; bản trên Drive chỉ là ảnh chụp lúc đẩy.
 5. **Giữ bản cũ trước khi đẩy:** ngay trước khi ghi đè file nào trên Drive, nén các file sắp bị ghi đè (bản đang nằm trên Drive) thành một file `Canh-XX/_ban-cu/<yyyy-mm-dd HHmm> truoc khi <việc ngắn>.zip` và ghi Nhật ký dòng đó. Ghi đè đúng file cũ (cập nhật nội dung), không tải lên thành file mới cùng tên. Người dùng nhờ "quay về bản lúc …": giữ cảnh, nén bản hiện tại vào `_ban-cu/` như trên, giải nén file zip mốc đó đè lên, ghi Nhật ký. Không xoá file trong `_ban-cu/` khi chưa hỏi.
 6. Mỗi thư mục cảnh có file `CACH-MO.txt` hướng dẫn bằng lời thường cách xem và cách sửa.
