@@ -5,17 +5,21 @@ description: Use when opening or reviewing a shared Drive HyperFrames preview, o
 
 # Quy trình làm video bằng HyperFrames (bộ skill dùng chung của team)
 
-Bộ này gồm 5 skill, chọn theo việc:
+Bộ này gồm 6 skill, chọn theo việc:
 - `quy-trinh-video-hyperframes` (skill này): các bước từ kịch bản tới bản xem thử.
 - `hyperframes-preview-lan`: bàn giao bằng thẻ Xem trước trang web trên Cloud, hoặc link LAN trên máy local; chỉ render khi xuất final.
 - `checkpoint-drive-du-an-video`: ghi mọi thay đổi file trong thư mục Drive dự án, giữ cảnh, sổ góp ý.
 - `sound-design-sfx`: gợi ý nguồn SFX, từ khóa và kiểm giấy phép.
 - `qa-qc-video`: kiểm sau chỉnh cảnh hoặc trước render MP4, trả góp ý theo timecode.
 
+- `xuat-video-ngan-9x16`: chuẩn bị và xuất MP4 dọc cho Shorts, Reels và TikTok.
+
 ## Chọn thêm skill khi cần
 - Khi xem preview, góp ý dựa trên video hoặc chỉnh cảnh: đọc [hyperframes-preview-lan](../hyperframes-preview-lan/SKILL.md). Trên Cloud mở thẻ **Xem trước trang web** đúng cảnh. Khi chỉnh, xem bản gốc để đối chiếu và gửi preview mới sau khi sửa; khi góp ý, kèm mốc thời gian. Đọc tiến độ/góp ý đã ghi sẵn mà không cần xem video thì vẫn chỉ đọc Checkpoint.
 - Hỏi nguồn SFX hoặc task thật sự cần tiếng mới/thay thế: đọc [sound-design-sfx](../sound-design-sfx/SKILL.md) và gợi ý Freesound, Mixkit, BBC Sound Effects cho người đang làm.
 - Sau khi chỉnh một cảnh hoặc trước khi render MP4: đọc [qa-qc-video](../qa-qc-video/SKILL.md), xem bản thật và trả góp ý theo timecode. Chỉ xem preview hoặc Checkpoint thì không chạy QA/QC đầy đủ.
+
+- Xuất video ngắn cho YouTube Shorts, Instagram/Facebook Reels, TikTok hoặc “tóp tóp”: đọc [xuat-video-ngan-9x16](../xuat-video-ngan-9x16/SKILL.md). Chỉ render MP4 dọc khi người dùng yêu cầu xuất; xem hoặc dựng thử thì dùng preview.
 
 ## Luật số 1: đọc skill trước khi tính làm gì
 - Trước khi lên kế hoạch hay làm bất cứ việc gì, và lại một lần nữa ở **mỗi yêu cầu mới** của người dùng trong cùng cuộc trò chuyện, mở và đọc lại SKILL.md của skill liên quan (skill này, cộng `checkpoint-drive-du-an-video` khi đụng tới Drive hay sổ, `hyperframes-preview-lan` khi mở bản xem thử hay render).
@@ -84,9 +88,9 @@ Mặc định chỉ làm clip full. Clip ngắn là phần tùy chọn: người
 
 | | Clip full | Clip ngắn |
 |---|---|---|
-| Đăng ở | YouTube | TikTok, YouTube Shorts |
+| Đăng ở | YouTube | TikTok, YouTube Shorts, Instagram/Facebook Reels |
 | Khung | ngang 16:9, 1920×1080 | dọc 9:16, 1080×1920 |
-| Độ dài | theo kịch bản | 15 đến 60 giây; không quá 3 phút (giới hạn của Shorts) |
+| Độ dài | theo kịch bản | 15 đến 60 giây là mốc của team; theo yêu cầu và kiểm giới hạn nền tảng nếu cần |
 | Thư mục | `Dựng/Canh-XX`, mỗi cảnh một thư mục | `Dựng/Ngan-XX`, mỗi clip một thư mục |
 | Tạo project | `npx hyperframes init --resolution landscape` | `npx hyperframes init --resolution portrait` |
 
