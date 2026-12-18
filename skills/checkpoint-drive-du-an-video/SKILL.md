@@ -10,9 +10,9 @@ Mỗi dự án video có một thư mục Google Drive dùng chung (asset, kịc
 Đọc lại skill này ở mỗi yêu cầu mới có đụng tới Drive hay sổ (Luật số 1 của `quy-trinh-video-hyperframes`).
 
 ## Tìm thư mục dự án và sổ Checkpoint
-- Link thư mục Drive dự án do người dùng đưa (người quản lý gửi riêng cho team, không ghi trong bộ skill này vì bộ skill để công khai). Chưa có link thì hỏi người dùng trước khi làm.
-- Sổ Checkpoint là Google Sheet nằm trong thư mục con "Checkpoint" của thư mục dự án.
-- Có link rồi thì lưu vào file `DU-AN.md` trong thư mục project HyperFrames trên máy (tên dự án, link thư mục, link sổ) để lần sau dùng lại. Không đưa link này lên repo công khai nào.
+- Ưu tiên thư mục dự án đã xác minh trong task hoặc link dự án người dùng chỉ định. Nếu người dùng chỉ nêu tên dự án (ví dụ “check checkpoint Ma Xó”), dùng Drive gốc mặc định trong cấu hình riêng của environment (Start skill hoặc `AGENTS.md`) và kết nối Drive của người chạy để tìm thư mục con đúng tên, xác minh ID và parent. Trong Team Video, tìm dưới Drive gốc Sợi Chỉ Đỏ trước; không yêu cầu người dùng dán lại link đã cấu hình. Nếu thiếu quyền, báo đúng lỗi truy cập; nếu trùng tên, hỏi để chọn đúng thư mục; chỉ xin link khi không có nguồn đã cấu hình hoặc đã kiểm tra mà vẫn không xác định được dự án.
+- Tìm sổ Checkpoint trong thư mục con "Checkpoint" của dự án đã xác minh. Không lấy sổ cùng tên ở ngoài dự án; nếu có nhiều sổ hợp lệ và chưa có chỉ định, hỏi sổ nào cần dùng.
+- Dùng lại thư mục và sổ đã xác minh ở các lượt sau của cùng task; nếu dự án đã có `DU-AN.md` riêng thì có thể đối chiếu thông tin trong đó. Không tạo hoặc sửa file chỉ để kiểm tra Checkpoint, không ghi link nội bộ vào repo công khai.
 
 ## Khi người dùng yêu cầu xem hoặc kiểm tra Checkpoint
 - Với “check checkpoint”, “xem checkpoint” hoặc yêu cầu tương tự, mở đúng sổ của dự án đang làm và đính kèm ảnh chụp tab **Nhật ký** chứa **20 dòng có dữ liệu mới nhất**. Câu hỏi hẹp về một cảnh vẫn được trả lời ngắn cùng ảnh, trừ khi người dùng yêu cầu chỉ lấy phần đó hoặc không cần ảnh. Đây là thao tác chỉ đọc: không ghi bù, đổi bộ lọc chung, sắp xếp hay sửa Sheet để chụp.
