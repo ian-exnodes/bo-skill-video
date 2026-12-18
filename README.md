@@ -2,12 +2,13 @@
 
 Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần rồi dùng bản đã cài. Cập nhật riêng khi cần, không phải trước mỗi việc video.
 
-Gồm 5 skill:
+Gồm 6 skill:
 - **quy-trinh-video-hyperframes**: các bước từ kịch bản tới bản xem thử, kèm kiểm tra cài đặt.
 - **hyperframes-preview-lan**: mặc định dùng **Xem trước trang web** trên Cloud khi xem, góp ý trên video hoặc chỉnh cảnh; link LAN chỉ dùng local. Chỉ xuất MP4 khi được yêu cầu.
 - **checkpoint-drive-du-an-video**: thêm, sửa, xoá file nào trong thư mục Drive dự án đều ghi vào sổ Checkpoint.
 
 - **sound-design-sfx**: gợi ý Freesound, Mixkit, BBC Sound Effects khi cần tiếng mới.
+- **xuat-video-ngan-9x16**: xuất MP4 dọc 1080×1920 cho YouTube Shorts, Instagram/Facebook Reels, TikTok hoặc “tóp tóp” khi được yêu cầu.
 - **qa-qc-video**: kiểm chất lượng sau khi chỉnh một cảnh hoặc trước render MP4, trả góp ý theo timecode.
 
 ## Cài (mỗi máy một lần)
