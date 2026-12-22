@@ -5,7 +5,7 @@ description: Use when opening or reviewing a shared Drive HyperFrames preview, o
 
 # Quy trình làm video bằng HyperFrames (bộ skill dùng chung của team)
 
-Bộ này gồm 6 skill, chọn theo việc:
+Bộ này gồm 7 skill, chọn theo việc:
 - `quy-trinh-video-hyperframes` (skill này): các bước từ kịch bản tới bản xem thử.
 - `hyperframes-preview-lan`: bàn giao bằng thẻ Xem trước trang web trên Cloud, hoặc link LAN trên máy local; chỉ render khi xuất final.
 - `checkpoint-drive-du-an-video`: ghi mọi thay đổi file trong thư mục Drive dự án, giữ cảnh, sổ góp ý.
@@ -14,7 +14,10 @@ Bộ này gồm 6 skill, chọn theo việc:
 
 - `xuat-video-ngan-9x16`: chuẩn bị và xuất MP4 dọc cho Shorts, Reels và TikTok.
 
+- `tao-giong-vieneu`: tạo bản nháp voice tiếng Việt khi được yêu cầu rõ.
+
 ## Chọn thêm skill khi cần
+- Chỉ khi người dùng yêu cầu tạo lời đọc/thoại bằng VieNeu: đọc [tao-giong-vieneu](../tao-giong-vieneu/SKILL.md) trước khi kiểm tra runtime video. Nếu chỉ tạo WAV thì không cần HyperFrames, không mở preview và không sửa cảnh.
 - Khi xem preview, góp ý dựa trên video hoặc chỉnh cảnh: đọc [hyperframes-preview-lan](../hyperframes-preview-lan/SKILL.md). Trên Cloud mở thẻ **Xem trước trang web** đúng cảnh. Khi chỉnh, xem bản gốc để đối chiếu và gửi preview mới sau khi sửa; khi góp ý, kèm mốc thời gian. Đọc tiến độ/góp ý đã ghi sẵn mà không cần xem video thì vẫn chỉ đọc Checkpoint.
 - Hỏi nguồn SFX hoặc task thật sự cần tiếng mới/thay thế: đọc [sound-design-sfx](../sound-design-sfx/SKILL.md) và gợi ý Freesound, Mixkit, BBC Sound Effects cho người đang làm.
 - Sau khi chỉnh một cảnh hoặc trước khi render MP4: đọc [qa-qc-video](../qa-qc-video/SKILL.md), xem bản thật và trả góp ý theo timecode. Chỉ xem preview hoặc Checkpoint thì không chạy QA/QC đầy đủ.
@@ -77,7 +80,7 @@ Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTM
 - **Visual:** giữ riêng hình ảnh, animation và timeline; thời lượng cảnh theo storyboard đã duyệt. Preview phải chạy được khi tất cả track âm thanh trống hoặc tắt; không dùng thời gian phát của file audio làm đồng hồ chính.
 - **BGM:** nhạc nền riêng, để trống nếu chưa có nhạc được duyệt.
 - **SFX:** hiệu ứng và ambience riêng, không chứa lời dẫn hay thoại. Ghi nguồn/giấy phép trong `NGUON.md`.
-- **Voice-over:** để trống mặc định, team sẽ cung cấp file giọng thật sau. Không tự sinh, thu giả hay chèn giọng AI/TTS kể cả bản nháp, trừ khi người dùng yêu cầu rõ ràng. Không suy diễn nội dung thoại ngoài kịch bản.
+- **Voice-over:** để trống mặc định, team sẽ cung cấp file giọng thật sau. Không tự sinh, thu giả hay chèn giọng AI/TTS kể cả bản nháp, trừ khi người dùng yêu cầu rõ ràng. Không suy diễn nội dung thoại ngoài kịch bản. Nếu được yêu cầu tạo bằng VieNeu, dùng skill `tao-giong-vieneu` và giữ WAV nháp riêng.
 - Lưu asset từng track riêng theo tên nhất quán, ví dụ `assets/scene03-bgm.mp3`, `assets/scene03-sfx.mp3`, `assets/scene03-voice.mp3` (track chưa có nội dung dùng slot trống hoặc file im lặng được ghi rõ). Mỗi track có start, duration, track index riêng và gain/mute độc lập. Không nhúng voice vào BGM/SFX hay dùng file mix chung làm nguồn duy nhất.
 - Khi nhận voice của team, chỉ thay/nhập track Voice-over, căn offset theo storyboard và timeline hiện hữu; không đổi visual hoặc SFX nếu chưa được duyệt. Preview cho phép nghe riêng, tắt/bật và chỉnh âm lượng từng track; seek/pause/resume đồng bộ với timeline kể cả khi thiếu audio.
 - Với cảnh cũ đã trộn voice vào một file: giữ bản mix cũ để đối chiếu, không tự xoá hay ghi đè. Tìm stem gốc; nếu không có, báo rõ hạn chế, dựng lại SFX sạch khi cần và ghi nguồn. Không gọi SFX tái tạo là stem gốc.
