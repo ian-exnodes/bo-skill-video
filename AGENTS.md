@@ -1,9 +1,18 @@
-# Bộ skill video của team (dành cho Codex và các trợ lý đọc AGENTS.md)
+# Bộ quy trình Team Video
 
-Khi làm việc liên quan tới video, HyperFrames hoặc thư mục Drive dự án video, đọc và làm theo các skill sau, và đọc lại ở mỗi yêu cầu mới (Luật số 1 trong `quy-trinh-video-hyperframes`) (nằm ở `~/.bo-skill-video/skills/`, mỗi skill là một thư mục có file SKILL.md):
+Gốc của bộ quy trình là thư mục chứa file này. Trên Cloud có thể là thư mục repo hiện tại hoặc thư mục con `bo-skill-video/`. Trên Desktop có thể là `~/.bo-skill-video/`. Dùng một checkout đã xác minh, không trộn hai bản.
 
-- `quy-trinh-video-hyperframes/SKILL.md`: đọc đầu tiên cho mọi việc làm hoặc sửa video. Có phần "Kiểm tra cài đặt" bắt buộc (Node 22, HyperFrames, skill HyperFrames).
-- `hyperframes-preview-lan/SKILL.md`: luôn gửi bản xem thử qua link LAN; chỉ render mp4 khi người dùng nói "render" / "xuất final".
-- `checkpoint-drive-du-an-video/SKILL.md`: mọi thay đổi file trong thư mục Drive dự án phải ghi vào sổ Checkpoint.
+## Khi người dùng gọi Team Video hoặc yêu cầu PDCA cho video
 
-Chạy trên ChatGPT web (Codex Cloud): bộ skill nằm ở `./bo-skill-video` thay cho `~/.bo-skill-video`; đọc thêm `PROMPT-CHATGPT.md`.
+Đọc [.agents/skills/team-video/SKILL.md](.agents/skills/team-video/SKILL.md) và [pdca/README.md](pdca/README.md). Phiên chính là Supervisor. Khi có yêu cầu dùng subagent, giao phần độc lập theo mô tả trong `.codex/agents/`, chờ kết quả và tích hợp theo thứ tự. Trên Cloud đọc trực tiếp các tệp này. Nếu thiếu khả năng phân việc thì báo rõ và chạy tuần tự. Khi chỉ thử setup, dùng dữ liệu mẫu, không cần kết nối Drive.
+
+## Khi thao tác với video hoặc Drive
+
+Đọc lại các tệp cần thiết mỗi lần nhận yêu cầu. Bắt đầu bằng [quy trình HyperFrames](skills/quy-trinh-video-hyperframes/SKILL.md). Trên Cloud đọc thêm [PROMPT-CHATGPT.md](PROMPT-CHATGPT.md).
+
+- [Preview](skills/hyperframes-preview-lan/SKILL.md) dùng thẻ web riêng trên Cloud, LAN chỉ trên máy local. Chỉ render khi người dùng yêu cầu.
+- [Checkpoint](skills/checkpoint-drive-du-an-video/SKILL.md) quản lý người giữ cảnh, phiên bản và Nhật ký.
+- [QA-QC](skills/qa-qc-video/SKILL.md) kiểm playback, đối chiếu tập và lưu hồ sơ đúng phạm vi.
+- Khi cần, đọc [SFX](skills/sound-design-sfx/SKILL.md) hoặc [clip dọc](skills/xuat-video-ngan-9x16/SKILL.md).
+
+Repo công khai. Không commit nội dung dự án, tên thành viên, link Drive, nhật ký chạy hay thông tin xác thực.

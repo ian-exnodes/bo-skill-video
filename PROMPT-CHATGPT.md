@@ -1,5 +1,7 @@
 # Làm video trên ChatGPT web (Codex Cloud + Màn hình làm việc)
 
+Khi đã mở repo trong Cloud, dùng chính checkout hiện tại sau khi đối chiếu với main. Các đường dẫn bắt đầu bằng `bo-skill-video/` bên dưới tính từ thư mục cha của repo. Nếu đang đứng tại gốc repo, bỏ tiền tố đó và dùng `git rev-parse --short HEAD`. Không clone lồng nhau. Khi gọi Team Video, đọc [.agents/skills/team-video/SKILL.md](.agents/skills/team-video/SKILL.md) và [hướng dẫn PDCA](pdca/README.md). Chạy thử phân vai trên dữ liệu mẫu không yêu cầu Drive hay HyperFrames.
+
 File này dành cho trợ lý chạy trên máy cloud của ChatGPT web, khi người dùng không cài gì trên máy họ. Người dùng dán một câu ngắn kiểu:
 
 > Dự án: [tên thư mục Drive dự án]. Tên mình để ghi sổ: [tên]. Việc: [việc muốn làm, để trống thì chỉ kiểm tra setup]. Chạy `git clone --depth 1 https://github.com/ian-exnodes/bo-skill-video bo-skill-video`, đọc `bo-skill-video/PROMPT-CHATGPT.md` và làm theo.
@@ -14,7 +16,7 @@ Dùng tiếng Việt, lời thường. Làm việc trong Codex Cloud và Màn h�
 ## 0. Lấy luật của team (mỗi chat mới làm lại, vì máy cloud bắt đầu trống)
 - Thư mục home của máy cloud thường chỉ đọc, nên không chạy lệnh cài `cap-nhat.mjs`. Bộ skill đã nằm ở `./bo-skill-video` (người dùng dặn clone); chưa có thì clone như câu trên. Báo người dùng mã bản đang dùng.
 - Đọc `quy-trinh-video-hyperframes` để chọn skill theo yêu cầu. Khi được nhờ xuất Shorts, Reels, TikTok, “tóp tóp” hoặc clip 9:16, đọc `xuat-video-ngan-9x16` trước khi chuẩn bị bản xuất; chỉ render khi người dùng yêu cầu xuất. Khi cần SFX đọc `sound-design-sfx`; sau khi chỉnh cảnh hoặc trước render MP4 đọc `qa-qc-video`. Chỉ xem preview/Checkpoint không cần QA/QC đầy đủ. Chỗ nào skill nói "Google Drive bản máy tính", "Terminal", "link LAN" hay `~/.bo-skill-video` thì làm theo cách cloud trong file này.
-- Kiểm tra `node --version` (từ 22 trở lên) và `npx --yes hyperframes --version`, rồi `npx --yes hyperframes skills` và đọc skill `hyperframes`. Lỗi thì báo người dùng rồi dừng.
+- Khi mở preview, dựng hoặc sửa thật, kiểm tra `node --version` (từ 22 trở lên) và `npx --yes hyperframes --version`, rồi `npx --yes hyperframes skills` và đọc skill `hyperframes`. Lỗi thì báo người dùng rồi dừng.
 
 ## 1. Setup và tìm đúng bản
 - Tìm thư mục Drive dự án người dùng nêu. Bản dựng nằm trong `Dựng/Canh-XX` (clip full 16:9) và `Dựng/Ngan-XX` (clip ngắn 9:16, chỉ có khi người dùng đã yêu cầu). Tra các thư mục kịch bản, nhân vật, đạo cụ, nền khi việc cần đến.

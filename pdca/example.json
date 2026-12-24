@@ -1,0 +1,12 @@
+{
+  "scene":"demo", "maxFixes":2,
+  "events":[
+    {"type":"plan","scope":"Căn tiếng nhấn vào lúc chữ hiện","tracks":["sfx"],"approved":true,"lockVerified":true},
+    {"type":"build","version":"demo-v1"},
+    {"type":"review","version":"demo-v1","played":true,"audioChecked":true,"checkPassed":true,"coverage":"00:00–00:04","evidence":"Mô phỏng lần 1","issues":[
+      {"kind":"fix","owner":"sfx","at":"00:02","detail":"Tiếng trễ 200 ms, kéo cue sớm hơn","inScope":true}
+    ]},
+    {"type":"repair","base":"demo-v1","version":"demo-v2","change":"Dịch cue sớm 200 ms"},
+    {"type":"review","version":"demo-v2","played":true,"audioChecked":true,"checkPassed":true,"coverage":"00:00–00:04","evidence":"Mô phỏng lần 2","rechecked":true,"issues":[]}
+  ]
+}

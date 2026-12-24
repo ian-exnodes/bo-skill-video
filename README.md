@@ -11,7 +11,13 @@ Gồm 6 skill:
 - **xuat-video-ngan-9x16**: xuất MP4 dọc 1080×1920 cho YouTube Shorts, Instagram/Facebook Reels, TikTok hoặc “tóp tóp” khi được yêu cầu.
 - **qa-qc-video**: kiểm chất lượng sau khi chỉnh một cảnh hoặc trước render MP4, trả góp ý theo timecode.
 
-## Cài (mỗi máy một lần)
+## Team Video trên Codex Cloud
+
+[Hướng dẫn dùng 7 vai trò và kiểm tra setup](pdca/README.md) · [Quy trình PDCA](.agents/skills/team-video/SKILL.md)
+
+Chọn Cloud với repo này trên main. Dán “Team Video, đọc AGENTS.md, kiểm tra setup và thử phân việc bằng subagent trên cảnh chữ mẫu, không dùng Drive”. Phiên chính điều phối Director, Editor, VFX, SFX, Voice và QA-QC theo nhu cầu. Chế độ PDCA nằm trong repo, không cần cài bộ Desktop khi dùng Cloud.
+
+## Cài (mỗi máy Desktop một lần)
 1. Cài **Node 22 trở lên**: tải bản LTS ở https://nodejs.org rồi cài như phần mềm bình thường.
 2. Mở **Terminal** (Mac) hoặc **PowerShell** (Windows), dán một dòng này rồi Enter:
    ```
@@ -40,7 +46,7 @@ Mỗi yêu cầu mới, gõ `$quy-trinh-video-hyperframes` (Codex) hoặc `/quy-
 - Khi muốn cập nhật: Mac dùng `node "$HOME/.bo-skill-video/cap-nhat.mjs"`; Windows PowerShell dùng `node "$env:USERPROFILE\.bo-skill-video\cap-nhat.mjs"`.
 
 ## Người quản lý: ra bản mới
-Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Máy của team sẽ nhận bản mới ở lần làm việc video tiếp theo.
+Sửa file trong `~/.bo-skill-video/skills/` (cài bằng git), rồi commit và push lên nhánh `main`. Desktop cần chạy cập nhật khi muốn đổi bản. Với Cloud, mở task mới và đối chiếu mã bản với main.
 Không ghi link Drive, email hay thông tin riêng vào repo này vì repo để công khai. Codex dùng `~/.agents/skills`, Claude dùng `~/.claude/skills`. Bộ cập nhật chuyển bản Codex cũ trong `~/.codex/skills` ra thư mục sao lưu nếu đối chiếu thấy đúng bản do team cài. Nếu báo `GIU_BAN_RIENG`, bản khác nội dung hoặc chưa xác minh được sẽ được giữ nguyên; kiểm tra đường dẫn trước khi dọn tay.
 
 ## Thư mục cảnh mới
@@ -51,5 +57,5 @@ Clip full khung ngang 16:9 để đăng YouTube, nằm trong `Dựng/Canh-XX`. C
 
 ## Cách dùng hằng ngày
 - Khi cần clip ngắn: "chọn giúp 3 đoạn làm clip ngắn 9:16 từ clip full, gửi mình duyệt trước".
-- Ví dụ: "làm cảnh 02 theo kịch bản trong thư mục Drive <link>". Link thư mục Drive dự án do người quản lý gửi riêng. Trợ lý gửi storyboard để bạn duyệt, dựng xong thì gửi 2 link: `http://localhost:3002` (trên máy bạn) và `http://192.168.x.x:3002` (cho teammate cùng wifi; máy bạn phải đang bật).
+- Ví dụ: "làm cảnh 02 theo kịch bản trong thư mục Drive <link>". Link thư mục Drive dự án do người quản lý gửi riêng. Trợ lý gửi storyboard để bạn duyệt, trên Cloud dùng thẻ Xem trước trang web của task. Nếu dựng trên máy cá nhân thì gửi 2 link: `http://localhost:3002` (trên máy bạn) và `http://192.168.x.x:3002` (cho teammate cùng wifi; máy bạn phải đang bật).
 - Tự chia link mà không cần trợ lý: `node ~/.bo-skill-video/skills/hyperframes-preview-lan/scripts/lan-preview.mjs <thư mục project>`.
