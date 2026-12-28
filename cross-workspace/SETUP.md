@@ -14,15 +14,23 @@ Tạo hoặc mở ChatGPT Project tên **Team Video**, vào **… → Project se
 >
 > DEV [link DEV nội bộ]
 >
-> [tên tập] chỉ xem. Dùng Web Preview riêng của task, không tự xuất MP4 hay sửa quyền. Không ghi Drive trừ khi tôi yêu cầu thử trong thư mục [thư mục thử] thuộc DEV. Khi tôi nói “Kiểm tra Team Video”, báo nhánh, SHA, quyền đọc DEV và [tên tập], công cụ sẵn có và phần chưa kiểm. Không ghi, không nhận cảnh.
+> [tên tập] chỉ xem. Dùng Web Preview riêng của task, không tự xuất MP4 hay sửa quyền. Không ghi Drive trừ khi tôi yêu cầu thử trong thư mục [thư mục thử] thuộc DEV. Khi tôi nói “Kiểm tra Team Video”, chạy bash cross-workspace/install-cloud.sh --check ở gốc repo, báo nhánh, SHA, phiên bản HyperFrames và GSAP cùng quyền đọc DEV và [tên tập]. Thiếu một trong hai gói thì báo FAIL, yêu cầu sửa môi trường và Republish. Không ghi, không nhận cảnh.
 
 ## 3. Chuẩn bị Cloud Environment
 Mở **Work in → Cloud → Select environment → Create environment**. Có thể đi từ **Settings → Codex Cloud → Environments**. Chọn repo **ian-exnodes/bo-skill-video**, bấm **Get started** và yêu cầu trong phiên thiết lập như sau.
 
-> Chuẩn bị Cloud Environment riêng tên Team Video cho repo ian-exnodes/bo-skill-video. Kiểm tra nhánh pilot/cross-workspace từ GitHub trong checkout sạch, giữ nguyên main. Chuẩn bị Node.js từ 22, Python 3, Git, FFmpeg, FFprobe, HyperFrames và GSAP theo nhu cầu dựng. Ghi lại những bước cài đã kiểm vào Install script. Kiểm tra phiên bản và báo riêng mức sẵn sàng cho xem HTML và dựng video. Chỉ dùng dữ liệu mẫu. Không tải dữ liệu dự án, lưu token, sửa repo hay ghi Drive. Báo rõ lỗi hoặc phần chưa kiểm trước khi tôi Publish.
+> Chuẩn bị Cloud Environment Team Video từ ian-exnodes/bo-skill-video. Xác minh và dùng nhánh pilot/cross-workspace trong checkout sạch, giữ nguyên main. Chuẩn bị Node.js từ 22, npm, Git, Python 3, FFmpeg và FFprobe. Bắt buộc cài cả HyperFrames 0.10.68 và GSAP 3.15.0. Từ gốc repo, chạy và lưu vào Install script lệnh bash cross-workspace/install-cloud.sh trên một dòng riêng. Nếu không tìm thấy script, kiểm tra lại nhánh. Script phải cài gói còn thiếu, kiểm tra CLI và GSAP, chuẩn bị Chrome và chạy cảnh mẫu. Nếu lệnh trả mã khác 0, sửa lỗi và chạy lại. Không báo đạt hoặc đề nghị Publish khi thiếu một trong hai gói hay cảnh mẫu chưa đạt. Báo hai phiên bản và kết quả cảnh mẫu. Không đưa dữ liệu dự án hoặc token vào bản lưu.
 
-## 4. Lưu và Publish
-Kiểm báo cáo, xem lại file và quyền trước khi Publish. Ưu tiên môi trường riêng, không đưa tài sản dự án hay thông tin đăng nhập vào bản chụp môi trường. Chỉ cần HTML độc lập cùng tài nguyên và server để thử xem. Thiếu HyperFrames hoặc GSAP thì chưa xác nhận dựng được. Lưu thay đổi, bấm **Publish**, đợi **Environment published**. Nếu không thấy tùy chọn tạo hoặc xuất bản, kiểm tra quyền workspace.
+## 4. Kiểm tra trước khi Publish
+Chạy từ gốc checkout pilot ngay trong bước cài của môi trường. Lưu lệnh này trong Install script. Đảm bảo lỗi được trả về cho bước thiết lập, không bỏ qua mã thoát.
+
+```bash
+bash cross-workspace/install-cloud.sh
+```
+
+- Script kiểm tra bản cục bộ, dùng npm cài bộ HyperFrames 0.10.68 và GSAP 3.15.0 khi thiếu hoặc sai phiên bản, kiểm CLI và phép nội suy GSAP. Chuẩn bị Chrome rồi chạy kiểm tra cảnh mẫu 4 giây của PDCA. Cần quyền tải gói và trình duyệt nếu chưa có trong cache.
+- Chỉ Publish nếu lệnh thoát 0 và có dòng PASS cho cả công cụ lẫn cảnh mẫu. Dòng PASS riêng của thư viện chưa đủ. Nếu lỗi, sửa nguyên nhân và chạy lại. Chỉ xem HTML không xác nhận setup thành công.
+- Kiểm tra quyền và tệp, giữ môi trường riêng, không lưu token hay dữ liệu dự án. Bấm **Publish** và đợi **Environment published**. Với môi trường cũ, chọn **Edit**, cập nhật Install script, chạy lại rồi **Republish**. Script không điều khiển nút Publish của nền tảng.
 
 ## 5. Thử từ task mới
 Vào Project Team Video, tạo chat mới, chọn **Work in → Cloud** và môi trường **Team Video**. Chỉ gõ **Kiểm tra Team Video**. Đối chiếu nhánh, SHA thật, quyền đọc và công cụ theo [quy trình pilot](README.md). Lặp lại ở một chat mới thứ hai không kèm prompt hay link. Nếu không nhận hướng dẫn, kiểm tra Project đang mở và môi trường đã chọn. Nếu giao diện không hỗ trợ cả hai, báo giới hạn trước khi xác nhận dùng lại.

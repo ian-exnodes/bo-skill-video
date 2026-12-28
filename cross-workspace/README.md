@@ -7,7 +7,7 @@ Chỉ bật khi được yêu cầu. Mỗi thành viên dùng Cloud và kết n�
 Làm theo [5 bước thiết lập](SETUP.md). Lưu quy tắc ở Project Instructions và công cụ ở Cloud Environment. Mỗi task mới trong đúng Project chỉ cần chọn môi trường đã Publish. Với “Kiểm tra Team Video”, xác minh phiên bản, quyền đọc và công cụ. Không nhận cảnh, ghi sổ, cài lại hoặc render. Báo rõ phần chưa kiểm. Khi chưa cấu hình sổ thử, chỉ xem.
 
 - Trong checkout sạch chạy `node cross-workspace/check.mjs pilot/cross-workspace` với Node ≥22. Sau khi hợp nhất, bỏ tham số để kiểm main. Không reset công việc đang dở. Nếu Cloud chặn Git, dùng GitHub connector đọc HEAD nhánh và cây tại đúng SHA, lấy file vào thư mục mới, đối chiếu Git blob SHA từng file dùng. Không lấy mã commit của repo tạm. Không xác minh được thì dừng và nêu lỗi.
-- Chạy `node --test pdca/test.mjs cross-workspace/test.mjs`. Không cần token, Drive hoặc npm cho test. Muốn sửa composition thì chuẩn bị HyperFrames, GSAP, FFmpeg và chạy `bash pdca/check-cloud.sh` theo hướng dẫn PDCA. Không dùng kết quả test Node để kết luận video phát được.
+- Chạy `node --test pdca/test.mjs cross-workspace/test.mjs`. Không cần token, Drive hoặc npm cho test. Khi thiết lập, bắt buộc chạy `bash cross-workspace/install-cloud.sh` trước Publish. Ở task mới dùng `bash cross-workspace/install-cloud.sh --check` để xác minh cả hai gói, không tự cài trong task chỉ đọc. Không dùng kết quả test Node để kết luận video phát được.
 - Mở Drive đúng thư mục gốc, tập, cảnh, phiên bản và sổ theo ID cùng parent. Đọc hướng dẫn cảnh. Không tự chọn sổ gần giống, chuyển đổi Excel hoặc thay quyền. Chỉ dùng sổ Google Sheets dành riêng cho thử nghiệm có hàng cố định. Nếu sổ chính chưa xác nhận, chỉ xem nguồn thật và chỉ thử ghi trên mẫu.
 
 ## Xem và nhận xét
