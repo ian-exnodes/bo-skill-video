@@ -4,9 +4,7 @@ Chỉ bật khi được yêu cầu. Mỗi thành viên dùng Cloud và kết n�
 
 ## Bắt đầu một lần ở mỗi workspace
 
-Dán đoạn sau vào hướng dẫn riêng của môi trường, thay các chỗ trong ngoặc. Khi chưa cấu hình sổ thử, chỉ xem.
-
-> Bật thử nghiệm nhiều workspace. Dùng repo ian-exnodes/bo-skill-video, nhánh [pilot/cross-workspace khi đang thử, main sau khi hợp nhất]. Mỗi task mới kiểm tra HEAD thật, đọc AGENTS.md, cross-workspace/README.md, PROMPT-CHATGPT.md và các SKILL.md cần thiết. Drive gốc [thư mục]. Thư mục DEV [thư mục]. Sổ thử [sổ]. Dùng quyền của chính tôi. Nếu chỉ xem, mở HTML trong Web Preview của task này. Chỉ ghi vào vùng thử khi tôi giao rõ. Không xuất MP4 hay ghi đè nguồn.
+Làm theo [5 bước thiết lập](SETUP.md). Lưu quy tắc ở Project Instructions và công cụ ở Cloud Environment. Mỗi task mới trong đúng Project chỉ cần chọn môi trường đã Publish. Với “Kiểm tra Team Video”, xác minh phiên bản, quyền đọc và công cụ. Không nhận cảnh, ghi sổ, cài lại hoặc render. Báo rõ phần chưa kiểm. Khi chưa cấu hình sổ thử, chỉ xem.
 
 - Trong checkout sạch chạy `node cross-workspace/check.mjs pilot/cross-workspace` với Node ≥22. Sau khi hợp nhất, bỏ tham số để kiểm main. Không reset công việc đang dở. Nếu Cloud chặn Git, dùng GitHub connector đọc HEAD nhánh và cây tại đúng SHA, lấy file vào thư mục mới, đối chiếu Git blob SHA từng file dùng. Không lấy mã commit của repo tạm. Không xác minh được thì dừng và nêu lỗi.
 - Chạy `node --test pdca/test.mjs cross-workspace/test.mjs`. Không cần token, Drive hoặc npm cho test. Muốn sửa composition thì chuẩn bị HyperFrames, GSAP, FFmpeg và chạy `bash pdca/check-cloud.sh` theo hướng dẫn PDCA. Không dùng kết quả test Node để kết luận video phát được.

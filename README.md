@@ -1,6 +1,6 @@
 # Bộ skill làm video bằng HyperFrames
 
-**Thử nghiệm tùy chọn** · [Dùng các Codex Cloud riêng, cùng xem và bàn giao bản nháp](cross-workspace/README.md). Không thay đổi chế độ mặc định.
+**Thử nghiệm tùy chọn** · [Thiết lập một lần](cross-workspace/SETUP.md) và [dùng các Codex Cloud riêng, cùng xem và bàn giao bản nháp](cross-workspace/README.md). Không thay đổi chế độ mặc định.
 
 Dùng cho **Claude Code** (cả tab **Code** trong Claude Desktop) và **Codex** (ChatGPT). Cài một lần rồi dùng bản đã cài. Cập nhật riêng khi cần, không phải trước mỗi việc video.
 
