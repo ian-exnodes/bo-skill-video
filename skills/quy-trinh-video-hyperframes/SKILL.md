@@ -72,6 +72,7 @@ Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTM
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
 13. Trong lúc làm, ghi lại mọi quyết định thiết kế mà người dùng đang phụ trách chưa chỉ định. Khi bàn giao, liệt kê phương án đã chọn và các phương án thay thế cho từng quyết định.
+14. Mỗi cảnh dựng mới hoặc chỉnh sửa phải được đồng bộ vào đúng thư mục cảnh trên Google Drive trước khi báo xong. Đối chiếu bản trên Drive với bản vừa làm và ghi từng file đã thay đổi vào sổ Checkpoint theo skill `checkpoint-drive-du-an-video`.
 
 ## Track độc lập (bắt buộc cho mọi cảnh và clip ngắn)
 
