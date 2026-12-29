@@ -71,6 +71,7 @@ Chỉ kiểm tra runtime nếu thao tác sắp làm cần nó. Với preview HTM
 10. Nhận góp ý theo lô, từ tab "Góp ý" của sổ Checkpoint và từ chat. Trả lời kèm 3 danh sách: đã sửa / chưa sửa (lý do) / cần người dùng quyết, và cập nhật cột "Trạng thái" của từng dòng góp ý.
 11. File nào trong thư mục Drive bị thêm, sửa, xoá, đổi tên, di chuyển thì ghi Checkpoint ngay.
 12. Không xoá file hay dọn ổ đĩa khi chưa hỏi người dùng.
+13. Trong lúc làm, ghi lại mọi quyết định thiết kế mà người dùng đang phụ trách chưa chỉ định. Khi bàn giao, liệt kê phương án đã chọn và các phương án thay thế cho từng quyết định.
 
 ## Track độc lập (bắt buộc cho mọi cảnh và clip ngắn)
 
