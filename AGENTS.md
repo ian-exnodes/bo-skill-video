@@ -1,5 +1,7 @@
 # Bộ quy trình Team Video
 
+Chỉ khi người dùng hoặc cấu hình riêng bật thử nghiệm nhiều workspace, đọc [hướng dẫn pilot](cross-workspace/README.md) trước. Trong chế độ này, ưu tiên giới hạn chỉ đọc, giữ cảnh và bàn giao ở đó khi có khác biệt. Khi sửa quy trình pilot, cập nhật tài liệu DEV theo mục bảo trì.
+
 Gốc của bộ quy trình là thư mục chứa file này. Trên Cloud có thể là thư mục repo hiện tại hoặc thư mục con `bo-skill-video/`. Trên Desktop có thể là `~/.bo-skill-video/`. Dùng một checkout đã xác minh, không trộn hai bản.
 
 ## Khi người dùng gọi Team Video hoặc yêu cầu PDCA cho video

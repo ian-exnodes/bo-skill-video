@@ -1,5 +1,7 @@
 # Làm video trên ChatGPT web (Codex Cloud + Màn hình làm việc)
 
+Nếu đã bật thử nghiệm nhiều workspace, áp dụng [quy trình pilot](cross-workspace/README.md) trước các bước dưới đây. Với HTML độc lập, chỉ xem hoặc nhận xét trong chat thì không cài CLI và không ghi sổ. Không ghi đè bản chính trong pilot.
+
 Khi đã mở repo trong Cloud, dùng chính checkout hiện tại sau khi đối chiếu với main. Các đường dẫn bắt đầu bằng `bo-skill-video/` bên dưới tính từ thư mục cha của repo. Nếu đang đứng tại gốc repo, bỏ tiền tố đó và dùng `git rev-parse --short HEAD`. Không clone lồng nhau. Khi gọi Team Video, đọc [.agents/skills/team-video/SKILL.md](.agents/skills/team-video/SKILL.md) và [hướng dẫn PDCA](pdca/README.md). Chạy thử phân vai trên dữ liệu mẫu không yêu cầu Drive hay HyperFrames.
 
 File này dành cho trợ lý chạy trên máy cloud của ChatGPT web, khi người dùng không cài gì trên máy họ. Người dùng dán một câu ngắn kiểu:
